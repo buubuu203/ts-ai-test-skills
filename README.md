@@ -1,26 +1,36 @@
-# AI Workflow Skills — Trusting Social PO Test Prep
+# AI Problem-Solving Skill — dùng cho bất kỳ bài test AI live nào (PO/PM)
 
-Bộ skill cá nhân dùng cho bài test AI 30 phút (live, Claude chưa setup gì) khi phỏng vấn Product Owner tại Trusting Social.
+Skill tổng quát, domain-agnostic. Dùng khi người chấm đưa 1 vấn đề bất kỳ (feature mới, pain point, bug, data anomaly, yêu cầu mơ hồ...) và yêu cầu giải quyết bằng AI, trực tiếp, không được setup trước.
 
-**Cách dùng khi vào phòng test:** dán link raw của file tương ứng (hoặc link thư mục này) vào prompt đầu tiên, ví dụ:
+**Mục tiêu không phải "giải xong đề" — mà là nổi bật so với các thí sinh khác.** Ai cũng bắt AI ra được output đẹp trong 30 phút. Cái tách bạn ra là **tư duy PO lộ ra qua cách bạn điều khiển và phản biện AI**. Đọc `00-mindset.md` trước — đó là phần quan trọng nhất.
 
-> "Đọc framework ở đây trước khi làm: https://raw.githubusercontent.com/buubuu203/ts-ai-test-skills/main/T1-prd-skill.md — sau đó áp dụng vào bài: [đề bài LM đưa]."
+## 1 vòng lặp, áp được vào mọi đề
 
-Nếu môi trường test chặn fetch ngoài, dùng bản rút gọn đã thuộc lòng (xem tab "Bài test AI" trong file chuẩn bị phỏng vấn) — nội dung giống hệt, chỉ khác là gõ tay thay vì AI tự đọc.
+```
+ROOT CAUSE  →  SOLUTION  →  IMPLEMENTATION & MEASUREMENT  →  MONITOR & ITERATE
+  (vì sao)      (làm gì &        (làm thế nào,                    (sau đó thì sao,
+                 vì sao chọn)      đo bằng gì, guardrail nào)        khi nào đổi hướng)
+```
 
-## 4 skill, theo đúng 4 dạng đề khả năng cao nhất
+**Cách dùng khi vào phòng test:** dán link raw file bước tương ứng vào prompt đầu, ví dụ:
+> "Đọc framework này trước khi làm: https://raw.githubusercontent.com/buubuu203/ts-ai-test-skills/main/01-root-cause.md — rồi áp vào bài: [đề người chấm đưa]."
 
-| File | Dạng đề | Ý chính |
+Fetch bị chặn? Mỗi file có bản thuộc lòng rút gọn ở cuối.
+
+## Các file
+
+| File | Trả lời câu hỏi | Core PO rule neo bên dưới |
 |---|---|---|
-| `T1-prd-skill.md` | Viết PRD/user stories cho feature mơ hồ | Ép AI hỏi lại giả định trước khi viết; brief đủ Role+Context+Constraint; tự thêm edge case thật |
-| `T2-prioritization-skill.md` | Phân tích funnel/data → rank initiative | Hypothesis trước khi rank; rank theo Value(EBM, risk-adjusted)–Effort–Timeline, không dùng impact×effort tĩnh |
-| `T3-customer-journey-skill.md` | Map customer journey/channel integration | Actor/Data/Decision-logic/Edge-case mỗi bước; tự đánh dấu bước rủi ro cao nhất |
-| `T4-ai-workflow-skill.md` | Biến task lặp lại thành AI workflow tái sử dụng | Template hoá với placeholder rõ; chứng minh bằng case thật, không bịa case mới |
+| `00-mindset.md` | Làm sao để KHÁC thí sinh còn lại? | Toàn bộ core PO rules + 5 hành vi tạo khác biệt |
+| `01-root-cause.md` | Vấn đề thật là gì, do đâu? | Problem & evidence trước solution; first-principles |
+| `02-solution.md` | Làm gì, vì sao chọn cái đó? | PO sở hữu What/Why, dev sở hữu How; trace về Product Goal |
+| `03-implementation-measurement.md` | Triển khai sao, đo thành công bằng gì? | Outcome > output; AC đo được; guardrail metric |
+| `04-monitor-iterate.md` | Sau launch thì sao, khi nào đổi hướng? | Empiricism: inspect → adapt; quyết định không bất biến |
 
-## Nguyên tắc chung cho cả 4 dạng (LM sẽ chấm cái này, không chấm output đẹp)
-
-1. **Đừng xin output ngay.** Luôn có 1 lượt hỏi lại/liệt kê giả định trước khi sinh nội dung đầy đủ — đây là tín hiệu "judgment" rõ nhất với một LM xuất thân Data Analyst/Risk.
-2. **Luôn nói ra bạn giữ gì, sửa gì, vì sao** sau khi AI trả lời — không đọc nguyên văn output.
-3. **Brief đủ 3 phần:** Role (vai trò đang đóng) + Context (business cụ thể) + Constraint (ràng buộc thật, không chung chung).
-4. **Luôn nối về lending/risk** khi có data — đừng chỉ nhìn 1 chỉ số đơn lẻ (conversion mà bỏ qua NPL là lỗi điển hình).
-5. **Cuối cùng, nói rõ phần nào tái sử dụng được** cho lần sau — đây chính là câu JD dùng: "turn repetitive tasks into reusable AI workflows."
+## 6 nguyên tắc neo mọi bước (đây là cái người chấm thực sự nhìn)
+1. **Vấn đề trước giải pháp.** Những phút đầu để đào "vì sao", không để "làm gì". Coi đề bài là triệu chứng, không phải vấn đề.
+2. **Sở hữu quyết định, không giao cho AI.** Bạn nói outcome + ràng buộc, bắt AI sinh options, rồi BẠN chọn + nêu trade-off. Hỏi AI "nên làm gì?" rồi nhận nguyên văn = mất điểm nặng nhất.
+3. **Đo bằng outcome, không bằng output.** Thành công = hành vi user / chỉ số business + 1 guardrail, định nghĩa TRƯỚC khi build. Không dừng ở "ship xong feature".
+4. **Judgment phải lộ ra.** Sau mỗi output của AI, nói thành tiếng: giữ gì, sửa gì, bỏ gì, vì sao. Đây là tín hiệu "hiểu thật" rõ nhất.
+5. **Khép vòng + để lại thứ tái sử dụng.** Luôn có bước Monitor; luôn để lại 1 prompt/template chạy lại được lần sau — đúng ý JD "reusable workflow".
+6. **Mọi item trace về Product Goal.** Nếu 1 việc không gắn được với mục tiêu sản phẩm, mặc định là chưa làm — kể cả khi nghe hấp dẫn.
