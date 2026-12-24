@@ -4,7 +4,6 @@ Rút từ một PRD mẫu đạt chuẩn. Chỉ giữ pattern trình bày, đã 
 
 **Template dựng sẵn:** `templates/prd-template.html`. Mọi component ở mục 2 đã có sẵn. Chỉ cần sửa object `DOC` trong file: layout, TOC, sequence diagram, đếm open decisions và light/dark tự chạy. Section nào không dùng thì xoá.
 
-**Prompt mang theo:** *"Đọc template ở https://raw.githubusercontent.com/buubuu203/ts-ai-test-skills/main/templates/prd-template.html. Giữ nguyên HTML và CSS, chỉ thay object DOC bằng nội dung bài này. Dùng bản rút gọn ở mục 4 của 05-output-ui-kit.md."*
 
 ## 1. Khung trang (mọi loại output)
 
@@ -13,7 +12,7 @@ Rút từ một PRD mẫu đạt chuẩn. Chỉ giữ pattern trình bày, đã 
 | Header | Eyebrow loại tài liệu · chip `version · ngày · status` · title · subtitle 1 dòng | Đọc 3 giây là biết đây là gì, đang ở mức draft hay đã chốt |
 | Chip phạm vi | Hàng chip ngay dưới title: `Phase 1 …` · `Phase 2 …` · `Ngoài phạm vi …` | Biết ngay làm gì, không làm gì, trước khi đọc chi tiết |
 | **BLUF** | Ngay dưới header: TL;DR 1 câu · Phase 1 gồm gì · N open decisions cần chốt · ask cụ thể cho người đọc | PRD mẫu **thiếu phần này**, mở đầu bằng bối cảnh. Người đọc phải tự tổng hợp |
-| Metadata grid | Owner · Reviewer · Status · Target release · Link nguồn | Chỉ dùng cho PRD thật. Trong bài test rút còn Owner · Status · Version |
+| Metadata grid | Owner · Reviewer · Status · Target release · Link nguồn | Bản rút gọn chỉ giữ Owner · Status · Version |
 | TOC | Dính bên trái, highlight mục đang đọc, nút "Mở tất cả". Trên mobile chuyển thành thanh chip cuộn ngang | Tài liệu dài vẫn định vị được |
 | Changelog | Để trong `<details>`, mặc định đóng | Có lịch sử mà không chiếm chỗ |
 
@@ -43,7 +42,7 @@ Rút từ một PRD mẫu đạt chuẩn. Chỉ giữ pattern trình bày, đã 
 - Có toggle light/dark.
 - **Mobile:** trang không được tràn ngang. Bảng rộng cuộn ngang bên trong khung riêng. Metadata grid giảm về 2 cột.
 
-## 4. Bản rút gọn cho bài test 30 phút
+## 4. Bản rút gọn khi thời gian ngắn
 
 **Chọn template trước:** bài chẩn đoán, đề xuất, phản hồi stakeholder dùng `templates/decision-template.html` (component: kpis, bars, hypotheses, options, steps, monitor, callout, outcomes, decisions, details). Bài feature mới dùng `templates/prd-template.html`. Cả hai cùng engine, component nào cũng dùng được ở cả hai file.
 
@@ -61,7 +60,7 @@ Bỏ: metadata grid, changelog, References dài, panel mở UI theo từng bư�
 
 ## 5. Lỗi trình bày hay gặp: kiểm trước khi gửi
 
-Rút từ các output thật bị chê "xấu". Mỗi dòng là một lỗi đã xảy ra.
+Mỗi dòng là một lỗi đã gặp ở output thật.
 
 | Lỗi | Hậu quả | Sửa |
 |---|---|---|
