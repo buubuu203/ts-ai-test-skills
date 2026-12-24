@@ -20,8 +20,11 @@ Metric phải là outcome quan sát được của user/business, không phải 
 - Guardrail [GR]: xấu đi thì dừng, dù metric chính đẹp.
 - Rollout: phần đảo ngược dễ ship trước, phần khó undo để sau khi có evidence. Khi trình bày, vẽ bằng `timeline`; thí nghiệm có nhóm đối chứng vẽ bằng `flow`.
 
+## Nếu giải pháp có model hoặc tính năng AI
+Metric sản phẩm chưa đủ. Cần thêm eval: định nghĩa output tốt bằng 2–3 tiêu chí đo được, liệt kê 3 kiểu hỏng và ai chịu thiệt, đo offline trước launch và online sau launch. PO viết tiêu chí và rubric; engineer dựng hệ thống chạy eval.
+
 ## Lưu ý domain lending
-Guardrail kinh điển: ship để tăng conversion/approval → guardrail = NPL / chất lượng duyệt KHÔNG được xấu đi. Đây là chỗ thể hiện rõ nhất tư duy risk-adjusted.
+Guardrail kinh điển: ship để tăng conversion/approval → guardrail = NPL / chất lượng duyệt KHÔNG được xấu đi. Đây là chỗ thể hiện rõ nhất tư duy risk-adjusted. Với model chấm điểm: so approval rate ở cùng mức nợ xấu, không tối ưu riêng từng chỉ số.
 
 ## Bản rút gọn
 Trước khi build định nghĩa: (1) rollout theo pha, reversible trước; (2) 1 leading + 1 lagging + target; (3) 1 guardrail không được xấu đi. Metric = outcome, không phải output. Lending: guardrail luôn có NPL.

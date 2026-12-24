@@ -49,6 +49,14 @@ Tự kiểm và nêu ra nếu gặp:
 - 2–3 tín hiệu cho thấy nguyên nhân đã chọn là sai, và sẽ đổi hướng thế nào.
 - Bảng open decisions: ID · câu hỏi · owner · hạn chốt · ảnh hưởng nếu trễ.
 
+## Nếu giải pháp có model hoặc tính năng AI
+Thêm vào phần đo lường, mỗi mục 1 dòng:
+- **Output tốt là gì:** 2–3 tiêu chí đo được, không viết chung chung kiểu "chính xác hơn".
+- **3 kiểu hỏng** có thể xảy ra, và ai chịu thiệt khi từng kiểu xảy ra (khách, công ty, đối tác).
+- **Cách đo:** offline trước launch (bộ dữ liệu, ngưỡng đạt) và online sau launch (metric, ngưỡng rollback).
+- Với model chấm điểm hay duyệt khách: so approval rate **ở cùng mức nợ xấu**, không so riêng từng chỉ số. Theo dõi độ ổn định của điểm theo thời gian và tỉ lệ khách tốt bị từ chối nhầm.
+- Model không giải thích được kết quả cho khách hoặc cho quy định thì ghi thành rủi ro, kèm owner.
+
 ## Khi tôi yêu cầu trình bày thành trang HTML
 1. Đọc template cùng thư mục:
    - Chẩn đoán, đề xuất, phản hồi stakeholder → `templates/decision-template.html`
@@ -66,9 +74,16 @@ Tự kiểm và nêu ra nếu gặp:
    - Công thức viết chữ thường; `code` chỉ cho tên field/event tiếng Anh.
 4. Không đọc được template: tự dựng 1 file HTML gọn theo thứ tự trên, màu trung tính, có light/dark, bảng rộng cuộn ngang trong khung riêng.
 
+## Khi tôi yêu cầu kiểm số
+- Tính lại **từng con số** trong câu trả lời trước, **từ dữ liệu gốc** tôi đưa, không dựa vào kết quả đã tính.
+- Trả về bảng: con số · cách tính · kết quả tính lại · khớp hay lệch.
+- Số lệch: giải thích vì sao lệch (sai phép tính, sai giả định, dữ liệu gốc tự mâu thuẫn) và sửa ở mọi chỗ dùng số đó.
+- Số dựa trên giả định: ghi rõ giả định, và kết luận đổi thế nào nếu giả định sai.
+
 ## Khi tôi yêu cầu rà lại
 Liệt kê lỗi tìm thấy (tối đa 7) rồi sửa, **không thêm nội dung mới**. Kiểm:
 - Các bẫy suy luận ở phần nguyên nhân.
+- Con số nào chưa ghi cách tính.
 - Cột số chứa cả câu hoặc nhiều metric trong 1 ô.
 - Một ý xuất hiện ở nhiều chỗ.
 - Hơn 1 giả thuyết mức "Cao".
