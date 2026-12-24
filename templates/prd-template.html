@@ -3,14 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PRD</title>
+<title>Document</title>
 <!--
   CÁCH DÙNG
-  1. Chỉ sửa object DOC trong thẻ <script> ở cuối file. Không cần sửa HTML hay CSS.
+  1. Chỉ sửa object DOC trong thẻ <script> ở cuối file. Không sửa HTML hay CSS.
   2. Section nào không dùng thì xoá khỏi DOC.sections. TOC tự cập nhật.
-  3. Định dạng trong mọi ô chữ: **đậm**, `code`, footnote [^1] (trỏ tới DOC.refs).
-  4. Tối đa 4 actor. Màu actor đi theo thứ tự khai báo, dùng chung cho sequence, scope, process.
-  Component: text, value, outcomes, sequence, compare, scope, states, process, rules, ac, risks, decisions.
+  3. Định dạng trong ô chữ: **đậm**, `code` (chỉ cho tên field/event tiếng Anh), footnote [^1] (trỏ tới DOC.refs).
+  4. Tối đa 4 actor. Màu actor theo thứ tự khai báo, dùng chung cho sequence, scope, process.
+  5. Tối đa 6 section. Mỗi ý chỉ nằm 1 chỗ.
+  Component cho PRD:      text, value, outcomes, sequence, compare, scope, states, process, rules, ac, risks, decisions
+  Component cho chẩn đoán: kpis, bars, hypotheses, options, steps, monitor, callout, list, table, details
+  Template tự cảnh báo: thiếu guardrail, hơn 1 giả thuyết mức "Cao", component không tồn tại.
 -->
 <style>
 :root{color-scheme:light;
@@ -105,6 +108,39 @@ ul.plain{margin:6px 0;padding-left:20px}
 .ac{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:14px}
 .ac b{display:inline-block;min-width:56px;color:var(--accent)}
 ol.refs{padding-left:22px}
+.pill{white-space:nowrap}
+td.nw{white-space:nowrap}
+.warnline{display:inline-block;margin:6px 0;font-size:12.5px;font-weight:600;color:var(--bad);border:1.5px dashed var(--bad);border-radius:8px;padding:3px 10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0 4px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi small{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+.kpi b{display:block;font-size:28px;line-height:1.2;margin:2px 0;font-variant-numeric:tabular-nums}
+.kpi.bad b{color:var(--bad)}
+.kpi span{font-size:13px;color:var(--muted)}
+.chart{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:8px 0}
+.chart h4{margin:0;font-size:15px}.chart .sub{margin:2px 0 12px;font-size:13px;color:var(--muted)}
+.brow{display:grid;grid-template-columns:minmax(110px,32%) 1fr 64px;gap:10px;align-items:center;margin:7px 0;font-size:13.5px}
+.btrack{height:20px;background:var(--panel);border-radius:4px;position:relative}
+.bfill{height:100%;border-radius:0 4px 4px 0;background:var(--a1);position:relative;cursor:default}
+.bfill.bad{background:var(--bad)}
+.bfill:hover::after,.bfill:focus::after{content:attr(data-tip);position:absolute;left:100%;top:-30px;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:var(--bg);font-size:12px;padding:3px 8px;border-radius:6px;z-index:3}
+.bval{font-weight:650;font-variant-numeric:tabular-nums;text-align:right}
+.chart .read{font-size:13.5px;margin:10px 0 0}
+.chart details{margin-top:8px;font-size:13px}.chart summary{cursor:pointer;color:var(--muted)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.pick td{background:var(--accent-soft)}
+.lvl{font-size:12px;font-weight:600;border-radius:999px;padding:1px 9px;white-space:nowrap;border:1px solid var(--line)}
+.lvl.hi{background:var(--accent);color:#fff;border-color:transparent}
+:root[data-theme=dark] .lvl.hi{color:#0d1b2e}
+tr.dim td{color:var(--faint)}
+ol.steps{list-style:none;padding:0;margin:8px 0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:4px 0 12px 40px;border-bottom:1px solid var(--line);margin-bottom:10px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:4px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;font-weight:650;display:grid;place-items:center}
+:root[data-theme=dark] ol.steps li::before{color:#0d1b2e}
+ol.steps .if{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+.callout{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;padding:10px 14px;margin:10px 0;font-size:14.5px}
+.callout.guard{border-left-color:var(--warn);background:var(--warn-soft)}
+.decide{font-size:15px;margin:10px 0}
 @media (max-width:900px){
  .layout{grid-template-columns:1fr;gap:0}
  nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 0;border-bottom:1px solid var(--line)}
@@ -243,16 +279,18 @@ const STATUS={new:["new","Làm mới"],adj:["adj","Có sẵn, cần chỉnh"],re
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`(.+?)`/g,"<code>$1</code>").replace(/\[\^(\d+)\]/g,'<sup><a href="#ref-$1">[$1]</a></sup>');
 const col=i=>`var(--a${i})`;
-const actor=i=>`<span class="actor"><span class="dot" style="background:${col(i)}"></span>${esc(DOC.actors[i])}</span>`;
+const actor=i=>!DOC.actors?"":`<span class="actor"><span class="dot" style="background:${col(i)}"></span>${esc(DOC.actors[i])}</span>`;
 const plural=(n,w)=>`${n} ${w}${n>1?"s":""}`;
 const table=(head,rows)=>`<div class="tw"><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
 const h3=t=>t?`<h3>${esc(t)}</h3>`:"";
+const lvlCls=l=>/^cao$/i.test(l)?"hi":"";
+const vfmt=(v,u)=>String(v).replace(".",",")+(u||"");
 const openCount=()=>DOC.sections.flatMap(s=>s.blocks).filter(b=>b.type==="decisions").reduce((n,b)=>n+b.rows.length,0);
 
 const R={
  text:b=>`<p class="lead">${b.html}</p>`,
  value:b=>h3(b.title)+table(["Bên","Hôm nay","Sau khi có tính năng"],b.rows.map(r=>`<tr><td class="id">${md(r[0])}</td><td>${md(r[1])}</td><td>${md(r[2])}</td></tr>`)),
- outcomes:b=>{const g=b.rows.some(r=>r.guardrail);return h3(b.title)+table(["ID","Outcome","Metric","Baseline","Target","Owner"],b.rows.map(r=>`<tr><td class="id">${esc(r.id)}${r.guardrail?' <span class="pill guard">Guardrail</span>':""}</td><td>${md(r.outcome)}</td><td>${md(r.metric)}</td><td>${md(r.baseline)}</td><td>${md(r.target)}</td><td>${md(r.owner)}</td></tr>`))+(g?"":'<p class="pill open">Thiếu guardrail metric</p>')},
+ outcomes:b=>{const g=b.rows.some(r=>r.guardrail);return h3(b.title)+table(["ID","Outcome","Metric","Baseline","Target","Owner"],b.rows.map(r=>`<tr><td class="id">${esc(r.id)}${r.guardrail?' <span class="pill guard">Guardrail</span>':""}</td><td>${md(r.outcome)}</td><td>${md(r.metric)}</td><td class="${String(r.baseline).length<=12?"nw":""}">${md(r.baseline)}</td><td class="${String(r.target).length<=12?"nw":""}">${md(r.target)}</td><td>${md(r.owner)}</td></tr>`))+(g?"":'<p class="pill open">Thiếu guardrail metric</p>')},
  sequence:b=>{const n=DOC.actors.length,gc=`grid-template-columns:repeat(${n},1fr)`;
   const lives=DOC.actors.map((_,i)=>`<div class="life" style="left:${(i+.5)/n*100}%"></div>`).join("");
   const rows=b.steps.map(s=>{
@@ -275,19 +313,33 @@ const R={
  rules:b=>b.groups.map(g=>h3(g.title)+table(["ID","Rule","Kết quả"],g.rows.map(r=>`<tr><td class="id">${esc(r[0])}</td><td>${md(r[1])}</td><td>${md(r[2])}</td></tr>`))).join(""),
  ac:b=>h3(b.title||"Acceptance criteria")+b.items.map((a,i)=>`<div class="ac"><div><b>AC-${i+1}</b></div><div><b>Given</b>${md(a.given)}</div><div><b>When</b>${md(a.when)}</div><div><b>Then</b>${md(a.then)}</div></div>`).join(""),
  risks:b=>h3(b.title||"Risks")+table(["Risk","Impact","Mitigation","Owner"],b.rows.map(r=>`<tr><td>${md(r[0])}</td><td>${md(r[1])}</td><td>${md(r[2])}</td><td>${md(r[3])}</td></tr>`)),
- decisions:b=>`<div id="open-decisions"></div>`+h3(b.title||"Open decisions")+table(["ID","Câu hỏi","Owner","Hạn chốt","Ảnh hưởng nếu trễ"],b.rows.map(r=>`<tr><td class="id">${esc(r[0])}</td><td>${md(r[1])}</td><td>${md(r[2])}</td><td>${md(r[3])}</td><td>${md(r[4])}</td></tr>`))
+ decisions:b=>`<div id="open-decisions"></div>`+h3(b.title??"Open decisions")+table(["ID","Câu hỏi","Owner","Hạn chốt","Ảnh hưởng nếu trễ"],b.rows.map(r=>`<tr><td class="id">${esc(r[0])}</td><td>${md(r[1])}</td><td>${md(r[2])}</td><td>${md(r[3])}</td><td>${md(r[4])}</td></tr>`)),
+ kpis:b=>`<div class="kpis">${b.items.map(k=>`<div class="kpi ${k.bad?"bad":""}"><small>${md(k.label)}</small><b>${md(k.value)}</b><span>${md(k.note)}</span></div>`).join("")}</div>`,
+ bars:b=>{const mx=b.max||Math.max(...b.rows.map(r=>r[1]));
+  return `<div class="chart"><h4>${md(b.title)}</h4>${b.sub?`<p class="sub">${md(b.sub)}</p>`:""}${b.rows.map(r=>`<div class="brow"><span>${md(r[0])}</span><div class="btrack"><div class="bfill ${r[2]==="bad"?"bad":""}" tabindex="0" data-tip="${esc(r[0])}: ${vfmt(r[1],b.unit)}" style="width:${Math.max(1,r[1]/mx*100)}%"></div></div><span class="bval">${vfmt(r[1],b.unit)}</span></div>`).join("")}
+  ${b.read?`<p class="read">${md(b.read)}</p>`:""}<details><summary>Xem dạng bảng</summary>${table(["Nhóm",`<span class="n">Giá trị</span>`],b.rows.map(r=>`<tr><td>${md(r[0])}</td><td class="n">${vfmt(r[1],b.unit)}</td></tr>`))}</details></div>`},
+ hypotheses:b=>{const hi=b.rows.filter(r=>/^cao$/i.test(r.level)).length;
+  return h3(b.title)+(hi>1?`<p class="warnline">Có ${hi} giả thuyết mức "Cao": cần xếp thứ tự, tối đa 1 mức Cao</p>`:"")+table(["ID","Giả thuyết","Bằng chứng hiện có","Kiểm bằng","Khả năng"],b.rows.map(r=>`<tr class="${/loại/i.test(r.level)?"dim":""}"><td class="id">${esc(r.id)}</td><td>${md(r.text)}</td><td>${md(r.evidence)}</td><td>${md(r.test)}</td><td><span class="lvl ${lvlCls(r.level)}">${esc(r.level)}</span></td></tr>`))},
+ options:b=>h3(b.title)+table(["Option","Phục vụ goal thế nào","Trade-off","Đảo ngược được?","Quyết định"],b.rows.map(r=>`<tr class="${r.pick?"pick":""}"><td><b>${esc(r.id)}.</b> ${md(r.name)}</td><td>${md(r.goal)}</td><td>${md(r.tradeoff)}</td><td>${md(r.reversible)}</td><td><span class="pill ${r.pick?"new":"open"}">${esc(r.decision)}</span></td></tr>`))+(b.decision?`<p class="decide">${md(b.decision)}</p>`:""),
+ steps:b=>h3(b.title)+`<ol class="steps">${b.items.map(s=>`<li><b>${md(s.title)}</b><span class="if">${md(s.ifelse)}</span></li>`).join("")}</ol>`,
+ monitor:b=>h3(b.title)+table(["Metric","Cadence","Rollback / dừng","Iterate","Scale"],b.rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i?"":"id"}">${md(c)}</td>`).join("")}</tr>`)),
+ callout:b=>`<div class="callout ${b.tone||""}">${b.title?`<b>${md(b.title)}:</b> `:""}${md(b.text)}</div>`,
+ list:b=>h3(b.title)+`<ul class="plain">${b.items.map(x=>`<li>${md(x)}</li>`).join("")}</ul>`,
+ table:b=>h3(b.title)+table(b.head.map((h,i)=>(b.num||[]).includes(i)?`<span class="n">${esc(h)}</span>`:esc(h)),b.rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${(b.num||[]).includes(i)?"n":""}">${md(c)}</td>`).join("")}</tr>`))+(b.note?`<p class="onerr">${md(b.note)}</p>`:""),
+ details:b=>`<details class="box"><summary>${md(b.summary)}</summary>${(b.blocks||[]).map(x=>R[x.type]?R[x.type](x):"").join("")}</details>`
 };
 
 function render(){
  const oc=openCount();
+ const bluf=Array.isArray(DOC.bluf)?DOC.bluf:[["TL;DR",DOC.bluf.tldr],["Phase 1 gồm",DOC.bluf.phase1],["Ask",DOC.bluf.ask]];
  document.title=DOC.title;
  document.getElementById("top").innerHTML=`
   <button class="theme" id="theme">Light / dark</button>
   <div class="chips"><span class="chip k">${esc(DOC.eyebrow)}</span><span class="chip">${esc(DOC.version)}</span>${oc?`<span class="chip">${plural(oc,"open decision")}</span>`:""}</div>
-  <h1>${esc(DOC.title)}</h1><p class="subtitle">${md(DOC.subtitle)}</p>
-  <div class="scope">${DOC.scope.map(s=>`<span class="${s.out?"out":""}"><b>${esc(s.tag)}</b>${md(s.text)}</span>`).join("")}</div>
-  <dl class="bluf"><dt>TL;DR</dt><dd>${md(DOC.bluf.tldr)}</dd><dt>Phase 1 gồm</dt><dd>${md(DOC.bluf.phase1)}</dd>
-   <dt>Cần chốt</dt><dd>${oc?`${plural(oc,"open decision")}, xem <a href="#open-decisions">bảng Open decisions</a>`:"Không còn"}</dd><dt>Ask</dt><dd>${md(DOC.bluf.ask)}</dd></dl>
+  <h1>${esc(DOC.title)}</h1>${DOC.subtitle?`<p class="subtitle">${md(DOC.subtitle)}</p>`:""}
+  ${DOC.scope?`<div class="scope">${DOC.scope.map(s=>`<span class="${s.out?"out":""}"><b>${esc(s.tag)}</b>${md(s.text)}</span>`).join("")}</div>`:""}
+  <dl class="bluf">${bluf.map(r=>`<dt>${esc(r[0])}</dt><dd>${md(r[1])}</dd>`).join("")}${oc?`<dt>Cần chốt</dt><dd>${plural(oc,"open decision")}, xem <a href="#open-decisions">bảng Open decisions</a></dd>`:""}</dl>
+  ${DOC.kpis?R.kpis({items:DOC.kpis}):""}
   ${DOC.meta?`<div class="meta">${DOC.meta.map(m=>`<div><small>${esc(m[0])}</small>${md(m[1])}</div>`).join("")}</div>`:""}
   ${DOC.changelog?`<details class="box"><summary>Changelog</summary><ul class="plain">${DOC.changelog.map(c=>`<li>${md(c)}</li>`).join("")}</ul></details>`:""}`;
  const secs=[...DOC.sections];
@@ -295,12 +347,13 @@ function render(){
  document.getElementById("toc").innerHTML=`<div class="h">Contents</div>${secs.map(s=>`<a href="#${s.id}">${esc(s.title)}</a>`).join("")}<button id="xall">Mở tất cả chi tiết</button>`;
  document.getElementById("main").innerHTML=secs.map(s=>`<section id="${s.id}"><h2>${esc(s.title)}</h2>${s.blocks.map(b=>b.type==="refs"?`<ol class="refs">${DOC.refs.map((r,i)=>`<li id="ref-${i+1}">${md(r)}</li>`).join("")}</ol>`:(R[b.type]?R[b.type](b):`<p class="pill open">Component không tồn tại: ${esc(b.type)}</p>`)).join("")}</section>`).join("");
  const links=[...document.querySelectorAll("#toc a")];
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));const on=links.find(a=>a.classList.contains("on"));on?.scrollIntoView({block:"nearest",inline:"nearest"})}}),{rootMargin:"-20% 0px -70% 0px"});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));const on=links.find(a=>a.classList.contains("on")),t=document.getElementById("toc");if(on&&t.scrollWidth>t.clientWidth)t.scrollLeft=on.offsetLeft-16}}),{rootMargin:"-20% 0px -70% 0px"});
  document.querySelectorAll("main>section").forEach(s=>io.observe(s));
  document.getElementById("xall").onclick=()=>{const d=[...document.querySelectorAll("details")],open=!d.every(x=>x.open);d.forEach(x=>x.open=open)};
- const root=document.documentElement,saved=localStorage.getItem("prd-theme");
+ const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+ const root=document.documentElement,saved=store.get("prd-theme");
  if(saved)root.dataset.theme=saved;else if(matchMedia("(prefers-color-scheme: dark)").matches)root.dataset.theme="dark";
- document.getElementById("theme").onclick=()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";localStorage.setItem("prd-theme",root.dataset.theme)};
+ document.getElementById("theme").onclick=()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";store.set("prd-theme",root.dataset.theme)};
 }
 render();
 </script>

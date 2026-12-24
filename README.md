@@ -12,10 +12,14 @@ ROOT CAUSE  →  SOLUTION  →  IMPLEMENTATION & MEASUREMENT  →  MONITOR & ITE
                  vì sao chọn)      đo bằng gì, guardrail nào)        khi nào đổi hướng)
 ```
 
-**Cách dùng khi vào phòng test:** dán link raw file bước tương ứng vào prompt đầu, ví dụ:
-> "Đọc framework này trước khi làm: https://raw.githubusercontent.com/buubuu203/ts-ai-test-skills/main/01-root-cause.md — rồi áp vào bài: [đề người chấm đưa]."
+## Bắt đầu từ đây
+- **Người thi:** đọc `RUNBOOK.md` (timeline 30 phút, lệnh cần gõ, câu cần nói) và `06-present-defend.md` (trình bày, trả lời câu hỏi).
+- **AI:** chỉ cần 1 link. Prompt đầu tiên:
+  > Đọc https://raw.githubusercontent.com/buubuu203/ts-ai-test-skills/main/START.md
 
-Fetch bị chặn? Mỗi file có bản thuộc lòng rút gọn ở cuối.
+  Sau đó gõ lệnh ngắn: `Bước 1` · `Bước 2` · `Bước 3` · `Bước 4` · `Xuất HTML` · `Rà lại` · `Phản biện`.
+
+Các file 00–05 là bản giải thích chi tiết từng bước, dùng để học trước. Không cần nạp hết trong phòng test.
 
 ## Các file
 
@@ -27,6 +31,11 @@ Fetch bị chặn? Mỗi file có bản thuộc lòng rút gọn ở cuối.
 | `03-implementation-measurement.md` | Triển khai sao, đo thành công bằng gì? | Outcome > output; AC đo được; guardrail metric |
 | `04-monitor-iterate.md` | Sau launch thì sao, khi nào đổi hướng? | Empiricism: inspect → adapt; quyết định không bất biến |
 | `05-output-ui-kit.md` | Trình bày output HTML thế nào cho chuẩn? | Component theo loại nội dung, BLUF, open decisions gom 1 chỗ |
+| `06-present-defend.md` | Trình bày 3 phút và trả lời câu hỏi xoáy thế nào? | Nói kết luận trước; "chưa biết → kiểm bằng gì → đổi quyết định ra sao" |
+| `START.md` | (cho AI) Quy trình, lệnh ngắn, output contract trong 1 file | Toàn bộ các file trên, rút gọn |
+| `RUNBOOK.md` | (cho người thi) 30 phút làm gì, gõ gì, nói gì | — |
+| `templates/decision-template.html` | Template HTML cho bài chẩn đoán / đề xuất | Chỉ sửa object `DOC` |
+| `templates/prd-template.html` | Template HTML cho bài feature mới cần spec | Chỉ sửa object `DOC` |
 
 ## Tích hợp bộ skill sẵn có của bạn (repo `product-domain`)
 Vòng lặp trên là bộ khung tư duy. Khi 1 bước cần output chuyên sâu, **rút skill sẵn có của bạn ra làm công cụ** — trỏ Claude vào raw link:
@@ -40,7 +49,6 @@ Vòng lặp trên là bộ khung tư duy. Khi 1 bước cần output chuyên sâ
 | Chẻ giải pháp thành ticket giao được | `user-story-splitting-cake` |
 | Đề đụng thiết kế API/tích hợp | `api-design-principles` |
 | Cần thông báo/căn chỉnh stakeholder | `stakeholder-communication` |
-| Đề đụng domain lending/card/installment thật | `cake-core-card-domain`, `cake-installment-bucket-accounting`, `cake-bahn-payment-gateway` |
 
 Prompt mẫu dùng 2 repo cùng lúc:
 > "Đọc khung giải quyết ở https://raw.githubusercontent.com/buubuu203/ts-ai-test-skills/main/02-solution.md và chuẩn viết spec ở https://raw.githubusercontent.com/buubuu203/product-domain/main/skills/write-spec/SKILL.md — rồi áp vào bài: [đề]."
@@ -59,7 +67,7 @@ AI mặc định ra báo cáo dài, các mục nặng như nhau, kết luận n�
 9. **Tự kiểm suy luận:** có kết luận nào dựa vào so sánh mà thiếu baseline không? Ví dụ: "nhóm A vẫn 88% nên loại ma sát" là sai nếu không biết nhóm A trước đây là bao nhiêu.
 10. **Mỗi ý nằm đúng 1 chỗ, tối đa 6 section.** Trước khi gửi, rà theo mục 5 của `05-output-ui-kit.md` (lỗi trình bày hay gặp).
 
-Output dạng HTML (PRD, chẩn đoán, đề xuất) dùng thêm component trong `05-output-ui-kit.md`. PRD thì dùng luôn `templates/prd-template.html`: chỉ sửa object `DOC`. Ví dụ đạt chuẩn: `examples/chan-doan-giai-ngan.html`.
+Output dạng HTML dùng template có sẵn, chỉ sửa object `DOC`: chẩn đoán / đề xuất dùng `templates/decision-template.html`, feature mới dùng `templates/prd-template.html`. Danh sách component ở `05-output-ui-kit.md`. Ví dụ đạt chuẩn: `examples/chan-doan-giai-ngan.html`.
 
 ## 6 nguyên tắc neo mọi bước (đây là cái người chấm thực sự nhìn)
 1. **Vấn đề trước giải pháp.** Những phút đầu để đào "vì sao", không để "làm gì". Coi đề bài là triệu chứng, không phải vấn đề.

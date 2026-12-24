@@ -45,6 +45,10 @@ Rút từ một PRD mẫu đạt chuẩn. Chỉ giữ pattern trình bày, đã 
 
 ## 4. Bản rút gọn cho bài test 30 phút
 
+**Chọn template trước:** bài chẩn đoán, đề xuất, phản hồi stakeholder dùng `templates/decision-template.html` (component: kpis, bars, hypotheses, options, steps, monitor, callout, outcomes, decisions, details). Bài feature mới dùng `templates/prd-template.html`. Cả hai cùng engine, component nào cũng dùng được ở cả hai file.
+
+Với PRD:
+
 Không làm hết. Thứ tự ưu tiên:
 1. Header + chip phạm vi + **BLUF**
 2. Outcome (có guardrail)
