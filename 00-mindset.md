@@ -6,9 +6,9 @@ AI ra output nhanh và trông đầy đủ. Giá trị của PO nằm ở chỗ 
 
 **1. Đào vấn đề trước khi giải.** Coi yêu cầu là triệu chứng. Hỏi "pain thật của ai, do đâu, giải pháp được đề xuất có phải đòn bẩy đúng không" trước khi bàn giải pháp.
 
-**2. Giữ What & Why, giao How.** Nói rõ outcome và ràng buộc, để AI sinh 2–3 option, rồi tự chọn và nêu trade-off. AI là analyst, không phải người quyết định.
+**2. AI đề xuất, PO chốt.** AI giải trọn đề như một PO và đưa ra quyết định có lý do. PO kiểm số, phản biện, đổi chỗ cần đổi, và chịu trách nhiệm quyết định cuối.
 
-**3. Giữ, sửa, bỏ.** Sau mỗi output, nói rõ phần nào giữ và vì sao, phần nào sửa (AI gộp sai, thiếu baseline), phần nào bỏ (output chứ không phải outcome).
+**3. Giữ, sửa, bỏ.** Sau mỗi output, nói rõ phần nào giữ và vì sao, phần nào sửa (AI gộp sai, thiếu baseline, số sai), phần nào bỏ (output chứ không phải outcome).
 
 **4. Đo bằng outcome và guardrail.** Trước khi build: 1 leading, 1 lagging, 1 guardrail, và cách rollout giảm rủi ro. Thắng một số mà phá số khác không phải là thắng.
 

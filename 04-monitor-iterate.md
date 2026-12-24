@@ -6,13 +6,10 @@
 - Thường gặp: coi launch là vạch đích.
 - Nên làm: định nghĩa cadence review, ngưỡng kích hoạt hành động, và tín hiệu nào khiến bạn đảo chiều hoặc nhân đôi. Tư duy vòng lặp.
 
-## Prompt mang theo
-```
-"Thiết kế monitoring plan gọn:
-(1) metric nào theo dõi, cadence bao lâu một lần;
-(2) ngưỡng nào kích hoạt: (a) rollback, (b) iterate, (c) scale up;
-(3) tín hiệu nào cho em biết hypothesis nguyên nhân gốc ban đầu đã SAI."
-```
+## Câu phản biện mang theo
+- "Tín hiệu nào cho thấy mình chọn sai nguyên nhân? Khi đó đổi sang hướng nào?"
+- "Ngưỡng rollback là con số cụ thể nào, ai được quyền bấm dừng?"
+- "Sau bao lâu thì xem lại option đã loại?"
 
 ## Sau khi AI trả lời: giữ, sửa, bỏ
 - Theo dõi cả 3: metric chính, guardrail, và tín hiệu phủ định hypothesis gốc.

@@ -3,23 +3,25 @@
 Bộ công cụ cá nhân để giải một vấn đề product cùng AI: từ một yêu cầu mơ hồ, một metric xấu đi, hay một đề xuất của stakeholder, tới quyết định có số liệu và một trang trình bày gọn.
 
 ## Dùng nhanh
-Đưa AI đọc playbook trước, rồi làm việc bằng câu hỏi tự nhiên:
+Đưa AI đọc playbook trước. AI giải trọn đề như một PO và đưa ra quyết định; mình kiểm số, phản biện, rồi yêu cầu trang trình bày và brief để present:
 > Đọc cách tôi làm việc trước: https://raw.githubusercontent.com/buubuu203/ts-ai-test-skills/main/playbook.md
 
 ## Vòng lặp
 ```
 ROOT CAUSE  →  SOLUTION  →  IMPLEMENTATION & MEASUREMENT  →  MONITOR & ITERATE
+
+AI giải trọn  →  PO kiểm số, phản biện, chốt  →  trang HTML  →  brief để present
 ```
 
 ## Các file
 | File | Nội dung |
 |---|---|
-| `playbook.md` | Cách AI hỗ trợ ở từng phần, bẫy suy luận cần tự kiểm, quy tắc trình bày |
+| `playbook.md` | File duy nhất AI cần đọc: vai PO, cách ra quyết định, khung trả lời, bẫy suy luận, kiểm số, trình bày, brief |
 | `00-mindset.md` | 5 nguyên tắc làm việc với AI và core PO rules |
-| `01-root-cause.md` | Tách triệu chứng khỏi nguyên nhân, định lượng, giả thuyết |
-| `02-solution.md` | Option, trade-off, quyết định |
-| `03-implementation-measurement.md` | Rollout, leading/lagging, guardrail |
-| `04-monitor-iterate.md` | Ngưỡng rollback/iterate/scale, tín hiệu sai |
+| `01-root-cause.md` | Tách triệu chứng khỏi nguyên nhân, kèm câu phản biện |
+| `02-solution.md` | Option, trade-off, quyết định, kèm câu phản biện |
+| `03-implementation-measurement.md` | Rollout, leading/lagging, guardrail, eval cho model, kèm câu phản biện |
+| `04-monitor-iterate.md` | Ngưỡng rollback/iterate/scale, tín hiệu sai, kèm câu phản biện |
 | `05-output-ui-kit.md` | Component trình bày và lỗi trình bày hay gặp |
 | `templates/decision-template.html` | Trang chẩn đoán / đề xuất, chỉ sửa object `DOC` |
 | `templates/prd-template.html` | Trang PRD cho feature mới, chỉ sửa object `DOC` |

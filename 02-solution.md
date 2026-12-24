@@ -4,17 +4,17 @@
 
 ## Cách làm thường gặp và cách nên làm
 - Thường gặp: hỏi AI "nên làm gì?" → nhận 1 đáp án → nộp.
-- Nên làm: nói rõ outcome + ràng buộc, bắt AI sinh 2-3 options, rồi TỰ chọn kèm trade-off. Quyết định là của bạn, không giao cho AI.
+- Nên làm: để AI đề xuất quyết định kèm 2–3 option và trade-off, rồi **phản biện và chốt**. AI đề xuất, PO chịu trách nhiệm quyết định cuối. Đổi ít nhất 1 điểm khi có lý do.
 
-## Prompt mang theo
-```
-"Đóng vai thought partner. Đề xuất 2-3 option giải quyết [nguyên nhân gốc đã chốt].
-Mỗi option ghi: ý tưởng cốt lõi, nó phục vụ Product Goal/outcome nào,
-trade-off chính, và mức độ đảo ngược (dễ/khó undo).
-Đừng recommend — em sẽ tự chọn."
-```
-Sau khi chọn, tuỳ loại đề:
-- **Nếu là feature** → xin mini-PRD cho option đã chọn: Problem & evidence · liên kết Product Goal · Outcome + success measure (leading+lagging) · Scope/Non-scope · Business rules · Risks/Open decisions · AC dạng Given-When-Then.
+## Câu phản biện mang theo
+Dùng để kiểm quyết định AI đưa ra:
+- "Option bị loại sẽ thắng trong điều kiện nào?"
+- "Nếu bắt buộc giữ target của stakeholder thì chọn gì, và mất gì?"
+- "Quyết định này đảo ngược được không? Nếu sai thì mất bao lâu và bao nhiêu tiền mới biết?"
+- "Em đổi quyết định: chọn [X] thay vì [Y] vì [lý do]. Cập nhật lại số và cách đo."
+
+Tuỳ loại đề:
+- **Nếu là feature** → mini-PRD cho option đã chọn: Problem & evidence · liên kết Product Goal · Outcome + success measure (leading+lagging) · Scope/Non-scope · Business rules · Risks/Open decisions · AC dạng Given-When-Then.
 - **Nếu là ưu tiên nhiều lựa chọn** → rank theo **Value (EBM, risk-adjusted) – Effort (dev chấm, không phải bạn đoán) – Timeline (cost of delay)**, không dùng impact×effort tĩnh.
 
 ## Sau khi AI trả lời: giữ, sửa, bỏ
@@ -27,4 +27,4 @@ Sau khi chọn, tuỳ loại đề:
 Ở bước chọn option, bất kỳ con số growth nào (conversion, approval rate) phải đặt cạnh rủi ro danh mục (NPL): 1 option tăng conversion nhưng kéo NPL lên không tự động được xếp cao — dùng risk-adjusted return làm thước đo Value cuối.
 
 ## Bản rút gọn
-Bắt AI sinh 2-3 options (mỗi cái: ý tưởng / phục vụ Goal nào / trade-off / reversibility), tự chọn + nêu lý do. Feature → mini-PRD (Problem, Outcome+measure, Scope/Non-scope, Rules, Risks, AC Given-When-Then). Nhiều lựa chọn → Value(EBM, risk-adjusted)–Effort–Timeline.
+AI đề xuất quyết định kèm 2–3 option (đạt bao nhiêu so với target / trade-off / đảo ngược được không). PO phản biện, đổi chỗ cần đổi, chốt kèm lý do. Feature → mini-PRD (Problem, Outcome+measure, Scope/Non-scope, Rules, Risks, AC Given-When-Then). Nhiều lựa chọn → Value(EBM, risk-adjusted)–Effort–Timeline.
