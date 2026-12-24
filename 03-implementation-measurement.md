@@ -16,17 +16,12 @@ Metric phải là outcome quan sát được của user/business, không phải 
 ```
 
 ## Sau khi AI trả lời: giữ, sửa, bỏ
-- "Leading metric em chọn [L] vì nó phản hồi sớm; lagging [G] để xác nhận giá trị thật. Nếu L tăng mà G không theo sau thì đó là tín hiệu sai."
-- "Guardrail của em là [guardrail] — nếu cái này xấu đi thì dừng, dù metric chính có đẹp."
-- Rollout: nêu rõ phần nào ship trước vì đảo ngược dễ, phần khó-undo để sau khi có evidence.
-
-## Skill rút ra ở bước này (repo `product-domain`)
-- AC + success measure chuẩn → phần Outcome/AC trong `write-spec`.
-- Chẻ rollout thành các lát ship được, reversible trước → `user-story-splitting-cake`.
-- Cần thông báo pilot/launch cho stakeholder → `stakeholder-communication`.
+- Leading [L] vì phản hồi sớm; lagging [G] để xác nhận giá trị thật. L tăng mà G không theo là tín hiệu sai.
+- Guardrail [GR]: xấu đi thì dừng, dù metric chính đẹp.
+- Rollout: phần đảo ngược dễ ship trước, phần khó undo để sau khi có evidence. Khi trình bày, vẽ bằng `timeline`; thí nghiệm có nhóm đối chứng vẽ bằng `flow`.
 
 ## Lưu ý domain lending
-Guardrail kinh điển: ship để tăng conversion/approval → guardrail = NPL / chất lượng duyệt KHÔNG được xấu đi. Đây là chỗ thể hiện rõ nhất tư duy risk-adjusted mà người chấm (ex-Risk) muốn thấy.
+Guardrail kinh điển: ship để tăng conversion/approval → guardrail = NPL / chất lượng duyệt KHÔNG được xấu đi. Đây là chỗ thể hiện rõ nhất tư duy risk-adjusted.
 
 ## Bản rút gọn
 Trước khi build định nghĩa: (1) rollout theo pha, reversible trước; (2) 1 leading + 1 lagging + target; (3) 1 guardrail không được xấu đi. Metric = outcome, không phải output. Lending: guardrail luôn có NPL.

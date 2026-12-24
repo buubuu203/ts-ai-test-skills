@@ -37,6 +37,8 @@ Rút từ một PRD mẫu đạt chuẩn. Chỉ giữ pattern trình bày, đã 
 | Thí nghiệm hoặc quy trình nhiều bước | `flow`: các ô nối bằng mũi tên, ô mới viền cam, ô kết thúc nền đậm, nhánh "Nếu…" khung đỏ nét đứt dưới ô | Tối đa 6 ô. Mỗi ô: tên ngắn + 1 dòng mô tả |
 | Rollout theo thời gian | `timeline`: mỗi việc 1 thanh theo tuần, mốc review là hình thoi | Dùng thay đoạn chữ "tuần 1… tuần 2…" |
 
+Cú pháp dữ liệu của 4 hình nằm ở comment đầu mỗi template.
+
 **Ngân sách hình:** tối đa 4 hình mỗi trang, trong đó tối đa 2 chart số liệu (`bars`, `funnel`). Thứ tự ưu tiên: giải pháp có đổi UI thì bắt buộc có `mockup`; có rollout thì dùng `timeline`; có thí nghiệm nhiều bước thì dùng `flow`.
 
 ## 3. Màu, chữ, responsive

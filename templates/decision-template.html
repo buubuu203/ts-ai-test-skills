@@ -14,6 +14,12 @@
   Component cho PRD:      text, value, outcomes, sequence, compare, scope, states, process, rules, ac, risks, decisions
   Component cho chẩn đoán: kpis, bars, hypotheses, options, steps, monitor, callout, list, table, details
   Component hình minh hoạ: mockup (màn hình trước/sau), flow, funnel, timeline
+    mockup:   { screens:[{ label, els:[{ k, t, v, n, off }] }] }. k = hd | amt | row | banner | btn | btn2 | input | muted | ghost | card.
+              n = chú thích (tự đánh số, viền cam) cho phần mới; off:true = phần bị bỏ (gạch ngang). 4–6 phần tử mỗi màn.
+    flow:     { nodes:[{ t, s, tone, alt }] }. tone = new | dec | end. alt = nhánh "Nếu ..." dưới ô. Tối đa 6 ô.
+    funnel:   { rows:[[tên bước, số lượng]] }. Tự tính % qua bước, tô đỏ bước tệ nhất.
+    timeline: { weeks, unit, rows:[[việc, tuần bắt đầu, tuần kết thúc, tone, nhãn]] }. Bỏ tuần kết thúc = mốc review (hình thoi). tone = prep | new | risk.
+  Ngân sách hình: tối đa 4 hình, trong đó tối đa 2 chart (bars, funnel). Giải pháp đổi UI thì bắt buộc có mockup.
   Template tự cảnh báo: thiếu guardrail, hơn 1 giả thuyết mức "Cao", component không tồn tại.
 -->
 <style>
@@ -358,7 +364,7 @@ const R={
   const el=e=>{const on=e.n!=null;if(on){k++;notes.push(e.n)}
    const tag=on?`<span class="tagn">${k}</span>`:"";
    const inner=e.k==="amt"?`<small>${md(e.t)}</small><b>${md(e.v||"")}</b>`:(e.k==="hd"||e.k==="row")?`<span>${md(e.t)}</span><span>${md(e.v||"")}</span>`:e.k==="input"?"<i></i>".repeat(e.v||6):md(e.t);
-   return `<div class="el ${esc(e.k)} ${on?"on":""} ${e.off?"off":""}">${tag}${inner}</div>`};
+   return `<div class="el ${e.k==="card"?"tile":esc(e.k)} ${on?"on":""} ${e.off?"off":""}">${tag}${inner}</div>`};
   const cols=b.screens.map(s=>`<div class="mcol"><h5>${md(s.label)}</h5><div class="phone"><div class="notch"></div><div class="screen">${s.els.map(el).join("")}</div></div></div>`).join("");
   return h3(b.title)+`<div class="mock">${cols}</div>`+(notes.length?`<ol class="mnotes">${notes.map(n=>`<li>${md(n)}</li>`).join("")}</ol>`:"")},
  flow:b=>h3(b.title)+`<div class="flow">${b.nodes.map((n,i)=>(i?`<div class="farr">→</div>`:"")+`<div class="fn"><div class="fbox ${esc(n.tone||"")}"><b>${md(n.t)}</b>${n.s?`<small>${md(n.s)}</small>`:""}</div>${n.alt?`<div class="falt"><b>Nếu</b> ${md(n.alt)}</div>`:""}</div>`).join("")}</div>`,

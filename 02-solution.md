@@ -18,15 +18,10 @@ Sau khi chọn, tuỳ loại đề:
 - **Nếu là ưu tiên nhiều lựa chọn** → rank theo **Value (EBM, risk-adjusted) – Effort (dev chấm, không phải bạn đoán) – Timeline (cost of delay)**, không dùng impact×effort tĩnh.
 
 ## Sau khi AI trả lời: giữ, sửa, bỏ
-- "Em chọn option [A] thay vì [B] vì nó đảo ngược dễ hơn và đẩy đúng Product Goal [G], chấp nhận trade-off [T]."
-- Nếu đề yêu cầu một thứ lệch Goal: nói "không" bằng trade-off — "Làm cái này nghĩa là hoãn [Y] đang phục vụ Goal, nên em đề xuất [cách khác]."
-- Giữ/sửa AC: kiểm tra AC có đo được hành vi không, có đang mô tả cách implement không (dấu hiệu PO yếu).
-
-## Skill rút ra ở bước này (repo `product-domain`)
-- Solution là feature → `write-spec` (chuẩn PRD đầy đủ của bạn — dùng thay cho mini-PRD ở trên khi có thời gian).
-- Cần so sánh nhiều hướng / bảo vệ 1 quyết định → `product-proposal-page`.
-- Cần chẻ thành ticket giao được → `user-story-splitting-cake`.
-- Đề đụng API/tích hợp partner → `api-design-principles`.
+- Ghi quyết định: chọn [A] thay vì [B] vì [đảo ngược dễ hơn / đẩy đúng Product Goal], trade-off chấp nhận [T], điều kiện để xem lại [B].
+- Yêu cầu lệch Goal: từ chối bằng trade-off ("làm cái này nghĩa là hoãn [Y] đang phục vụ Goal"), kèm hướng khác.
+- AC: phải đo được hành vi, không mô tả cách implement.
+- Option có đổi màn hình: mô tả 4–6 phần tử của màn trước và sau, đánh dấu phần mới. Phần này dùng cho `mockup` khi trình bày.
 
 ## Lưu ý domain lending
 Ở bước chọn option, bất kỳ con số growth nào (conversion, approval rate) phải đặt cạnh rủi ro danh mục (NPL): 1 option tăng conversion nhưng kéo NPL lên không tự động được xếp cao — dùng risk-adjusted return làm thước đo Value cuối.

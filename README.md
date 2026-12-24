@@ -23,7 +23,7 @@ ROOT CAUSE  →  SOLUTION  →  IMPLEMENTATION & MEASUREMENT  →  MONITOR & ITE
 | `05-output-ui-kit.md` | Component trình bày và lỗi trình bày hay gặp |
 | `templates/decision-template.html` | Trang chẩn đoán / đề xuất, chỉ sửa object `DOC` |
 | `templates/prd-template.html` | Trang PRD cho feature mới, chỉ sửa object `DOC` |
-| `examples/` | Ví dụ output đạt chuẩn |
+| `examples/tang-han-muc.html` | Ví dụ output đạt chuẩn: phản hồi một đề xuất tăng hạn mức |
 
 ## Output contract — bắt AI trình bày theo khuôn này
 AI mặc định ra báo cáo dài, các mục nặng như nhau, kết luận nằm cuối. Người đọc sẽ không đọc hết. 
@@ -39,4 +39,4 @@ AI mặc định ra báo cáo dài, các mục nặng như nhau, kết luận n�
 9. **Tự kiểm suy luận:** có kết luận nào dựa vào so sánh mà thiếu baseline không? Ví dụ: "nhóm A vẫn 88% nên loại ma sát" là sai nếu không biết nhóm A trước đây là bao nhiêu.
 10. **Mỗi ý nằm đúng 1 chỗ, tối đa 6 section.** Trước khi gửi, rà theo mục 5 của `05-output-ui-kit.md` (lỗi trình bày hay gặp).
 
-Output dạng HTML dùng template có sẵn, chỉ sửa object `DOC`: chẩn đoán / đề xuất dùng `templates/decision-template.html`, feature mới dùng `templates/prd-template.html`. Danh sách component ở `05-output-ui-kit.md`. Ví dụ đạt chuẩn: `examples/chan-doan-giai-ngan.html`.
+Output dạng HTML dùng template có sẵn, chỉ sửa object `DOC`: chẩn đoán / đề xuất dùng `templates/decision-template.html`, feature mới dùng `templates/prd-template.html`. Danh sách component ở `05-output-ui-kit.md`. Ví dụ đạt chuẩn: `examples/tang-han-muc.html` (có mockup, timeline, flow).

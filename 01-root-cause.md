@@ -3,7 +3,7 @@
 **PO rule neo bước này:** Problem & evidence TRƯỚC solution. First-principles: coi đề bài là triệu chứng, không phải vấn đề.
 
 ## Cách làm thường gặp và cách nên làm
-- Thường gặp: "Họ bảo làm X → em làm X." Nhận brief làm vấn đề.
+- Thường gặp: được yêu cầu làm X thì làm X. Nhận brief làm vấn đề.
 - Nên làm: tách *triệu chứng* khỏi *nguyên nhân*, và tự hỏi "X có phải đòn bẩy đúng cho pain này không, hay chỉ là giải pháp đầu tiên ai đó nghĩ ra."
 
 ## Prompt mang theo
@@ -16,9 +16,9 @@
 ```
 
 ## Sau khi AI trả lời: giữ, sửa, bỏ
-- "Em đặt cược vào hypothesis [X] vì [evidence/logic], nhưng em sẽ xác nhận bằng [data cụ thể] trước khi commit."
-- "Hypothesis [Y] AI nêu em loại, vì nó mô tả lại triệu chứng chứ không phải nguyên nhân."
-- Nếu thiếu dữ liệu để chọn: nói rõ "đây là giả định em đang giữ, cần validate" — không giả vờ chắc chắn.
+- Giữ: hypothesis chính [X], lý do [evidence], cách xác nhận [data] trước khi commit.
+- Bỏ: hypothesis chỉ mô tả lại triệu chứng, không giải thích vì sao.
+- Thiếu dữ liệu để chọn: ghi rõ đây là giả định đang giữ và cách validate. Không viết như thể đã chắc chắn.
 
 ## Bẫy suy luận AI hay mắc — soi lại trước khi nhận
 - **Loại giả thuyết khi thiếu baseline.** "Nhóm tốt nhất vẫn nhận 88% nên không phải ma sát" chỉ đúng khi biết trước đây nhóm đó là bao nhiêu. Thiếu baseline thì đánh dấu "chưa loại được".

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chưa tăng hạn mức tự động</title>
+<!--
+  CÁCH DÙNG
+  1. Chỉ sửa object DOC trong thẻ <script> ở cuối file. Không sửa HTML hay CSS.
+  2. Section nào không dùng thì xoá khỏi DOC.sections. TOC tự cập nhật.
+  3. Định dạng trong ô chữ: **đậm**, `code` (chỉ cho tên field/event tiếng Anh), footnote [^1] (trỏ tới DOC.refs).
+  4. Tối đa 4 actor. Màu actor theo thứ tự khai báo, dùng chung cho sequence, scope, process.
+  5. Tối đa 6 section. Mỗi ý chỉ nằm 1 chỗ.
+  Component cho PRD:      text, value, outcomes, sequence, compare, scope, states, process, rules, ac, risks, decisions
+  Component cho chẩn đoán: kpis, bars, hypotheses, options, steps, monitor, callout, list, table, details
+  Component hình minh hoạ: mockup (màn hình trước/sau), flow, funnel, timeline
+    mockup:   { screens:[{ label, els:[{ k, t, v, n, off }] }] }. k = hd | amt | row | banner | btn | btn2 | input | muted | ghost | card.
+              n = chú thích (tự đánh số, viền cam) cho phần mới; off:true = phần bị bỏ (gạch ngang). 4–6 phần tử mỗi màn.
+    flow:     { nodes:[{ t, s, tone, alt }] }. tone = new | dec | end. alt = nhánh "Nếu ..." dưới ô. Tối đa 6 ô.
+    funnel:   { rows:[[tên bước, số lượng]] }. Tự tính % qua bước, tô đỏ bước tệ nhất.
+    timeline: { weeks, unit, rows:[[việc, tuần bắt đầu, tuần kết thúc, tone, nhãn]] }. Bỏ tuần kết thúc = mốc review (hình thoi). tone = prep | new | risk.
+  Ngân sách hình: tối đa 4 hình, trong đó tối đa 2 chart (bars, funnel). Giải pháp đổi UI thì bắt buộc có mockup.
+  Template tự cảnh báo: thiếu guardrail, hơn 1 giả thuyết mức "Cao", component không tồn tại.
+-->
+<style>
+:root{color-scheme:light;
+ --bg:#ffffff;--panel:#f7f7f5;--line:#e5e4df;--ink:#191919;--muted:#666;--faint:#9a9a95;
+ --accent:#1f63b8;--accent-soft:#e8f0fb;--warn:#a96800;--warn-soft:#fff4de;--bad:#b3261e;--bad-soft:#fdecea;
+ --a0:#191919;--a1:#257de0;--a2:#f47230;--a3:#00b894;}
+:root[data-theme=dark]{color-scheme:dark;
+ --bg:#151515;--panel:#1e1e1e;--line:#333;--ink:#efefef;--muted:#a3a3a3;--faint:#777;
+ --accent:#7fb3f5;--accent-soft:#1d2a3b;--warn:#f0b54a;--warn-soft:#33290f;--bad:#ff8a80;--bad-soft:#3a1d1b;
+ --a0:#efefef;--a1:#338ced;--a2:#e76624;--a3:#00a888;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+code{font:12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+sup a{text-decoration:none;font-size:11px;margin-left:1px}
+.top{max-width:1240px;margin:0 auto;padding:28px 24px 8px;position:relative}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{font-size:12.5px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:3px 11px;background:var(--panel)}
+.chip.k{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.theme{position:absolute;right:24px;top:24px;font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer}
+h1{font-size:34px;line-height:1.2;margin:14px 0 6px;letter-spacing:-.01em;text-wrap:balance;max-width:900px}
+.subtitle{color:var(--muted);font-size:17px;margin:0 0 16px}
+.scope{display:flex;flex-wrap:wrap;gap:8px}
+.scope span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.scope b{color:var(--accent);margin-right:4px}.scope .out b{color:var(--muted)}
+.bluf{margin-top:20px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:16px 18px;display:grid;grid-template-columns:150px 1fr;gap:10px 16px}
+.bluf dt{font-weight:650}.bluf dd{margin:0}
+.meta{margin-top:14px;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.meta div{padding:10px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.meta small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+details.box{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+details.box>summary{cursor:pointer;font-weight:600}
+.layout{max-width:1240px;margin:0 auto;padding:12px 24px 80px;display:grid;grid-template-columns:200px 1fr;gap:40px}
+nav.toc{position:sticky;top:16px;align-self:start;font-size:14px}
+nav.toc .h{font-size:12px;font-weight:650;color:var(--muted);margin:16px 0 8px}
+nav.toc a{display:block;color:var(--muted);text-decoration:none;padding:4px 10px;border-left:2px solid var(--line)}
+nav.toc a.on{color:var(--accent);border-left-color:var(--accent);font-weight:600}
+nav.toc button{margin-top:14px;font:inherit;font-size:13px;border:0;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:5px 12px;cursor:pointer}
+main{min-width:0}
+main>section{padding-top:8px;margin-bottom:28px}
+h2{font-size:26px;margin:18px 0 10px;letter-spacing:-.01em}
+h3{font-size:16px;margin:22px 0 8px}
+.lead{max-width:860px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-size:12.5px;color:var(--muted);font-weight:600;background:var(--panel);padding:9px 12px;white-space:nowrap}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+td.id{font-weight:650;white-space:nowrap}
+.muted{color:var(--faint)}
+.pill{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:1px 9px;white-space:nowrap;border:1px solid var(--line)}
+.pill.new{background:var(--accent);color:#fff;border-color:transparent}
+:root[data-theme=dark] .pill.new{color:#0d1b2e}
+.pill.adj{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.pill.open{border-style:dashed;color:var(--muted)}
+.pill.guard{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.actor{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.summary{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.mod{font-weight:650}.mod small{display:block;font-weight:400;font-style:italic;color:var(--muted);margin-top:4px}
+.num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:11.5px;margin-right:6px}
+/* sequence */
+.seq{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--panel);overflow-x:auto}
+.seq-in{min-width:640px;position:relative}
+.lanes,.srow{display:grid}
+.lanes{margin-bottom:6px}
+.lane{justify-self:center;font-size:13px;font-weight:650;padding:5px 14px;border-radius:999px;background:var(--bg);border:1px solid var(--line);display:flex;gap:6px;align-items:center}
+.life{position:absolute;top:40px;bottom:0;width:0;border-left:1.5px dashed var(--line)}
+.srow{position:relative;min-height:38px;align-items:end;padding:4px 0}
+.arow{display:block;position:relative;padding:6px 0 10px;z-index:1}
+.alab{font-size:13px;line-height:1.4;max-width:62%}
+.alab.l{margin-left:auto;text-align:right}
+.aline{position:relative;height:0;border-top:2px solid var(--c);margin-top:4px}
+.aline.res{border-top-style:dashed}.aline.async{border-top-style:dotted;border-top-width:2.5px}
+.aline::after{content:"";position:absolute;top:-7px;border:6px solid transparent}
+.aline.r::after{right:-3px;border-left-color:var(--c);border-right:0}
+.aline.l::after{left:-3px;border-right-color:var(--c);border-left:0}
+.code{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:0 7px;margin-right:6px;background:var(--bg);border:1.5px solid var(--c);color:var(--ink)}
+.self{justify-self:center;width:170%;max-width:300px;background:var(--bg);border:1.5px solid var(--c);border-radius:8px;padding:6px 10px;font-size:13px;z-index:1}
+.err{grid-column:1/-1;background:var(--bad-soft);border:1.5px dashed var(--bad);border-radius:8px;padding:6px 10px;font-size:13px;z-index:1;margin:4px 0}
+.err b{color:var(--bad)}
+.sw{grid-column:1/-1;text-align:center;font-size:12.5px;font-weight:600;color:var(--muted);background:var(--bg);border-radius:6px;padding:4px;z-index:1;margin:4px 0}
+.hint{display:none;font-size:12px;color:var(--faint);margin:0 0 6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:26px;vertical-align:middle;margin-right:6px;border-top:2px solid var(--muted)}
+/* process */
+.proc{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(170px,1fr);gap:22px;overflow-x:auto;padding:2px 2px 6px}
+.card{position:relative;border:1px solid var(--line);border-top:3px solid var(--c);border-radius:10px;padding:10px 12px;font-size:13.5px;background:var(--bg)}
+.card:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:40%;color:var(--faint)}
+.card .who{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.onerr{font-size:14px;margin:8px 0 0}
+ul.plain{margin:6px 0;padding-left:20px}
+.ac{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:14px}
+.ac b{display:inline-block;min-width:56px;color:var(--accent)}
+ol.refs{padding-left:22px}
+.pill{white-space:nowrap}
+td.nw{white-space:nowrap}
+.warnline{display:inline-block;margin:6px 0;font-size:12.5px;font-weight:600;color:var(--bad);border:1.5px dashed var(--bad);border-radius:8px;padding:3px 10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0 4px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi small{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+.kpi b{display:block;font-size:28px;line-height:1.2;margin:2px 0;font-variant-numeric:tabular-nums}
+.kpi.bad b{color:var(--bad)}
+.kpi span{font-size:13px;color:var(--muted)}
+.chart{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:8px 0}
+.chart h4{margin:0;font-size:15px}.chart .sub{margin:2px 0 12px;font-size:13px;color:var(--muted)}
+.brow{display:grid;grid-template-columns:minmax(110px,32%) 1fr 64px;gap:10px;align-items:center;margin:7px 0;font-size:13.5px}
+.btrack{height:20px;background:var(--panel);border-radius:4px;position:relative}
+.bfill{height:100%;border-radius:0 4px 4px 0;background:var(--a1);position:relative;cursor:default}
+.bfill.bad{background:var(--bad)}
+.bfill:hover::after,.bfill:focus::after{content:attr(data-tip);position:absolute;left:100%;top:-30px;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:var(--bg);font-size:12px;padding:3px 8px;border-radius:6px;z-index:3}
+.bval{font-weight:650;font-variant-numeric:tabular-nums;text-align:right}
+.chart .read{font-size:13.5px;margin:10px 0 0}
+.chart details{margin-top:8px;font-size:13px}.chart summary{cursor:pointer;color:var(--muted)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.pick td{background:var(--accent-soft)}
+.lvl{font-size:12px;font-weight:600;border-radius:999px;padding:1px 9px;white-space:nowrap;border:1px solid var(--line)}
+.lvl.hi{background:var(--accent);color:#fff;border-color:transparent}
+:root[data-theme=dark] .lvl.hi{color:#0d1b2e}
+tr.dim td{color:var(--faint)}
+ol.steps{list-style:none;padding:0;margin:8px 0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:4px 0 12px 40px;border-bottom:1px solid var(--line);margin-bottom:10px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:4px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;font-weight:650;display:grid;place-items:center}
+:root[data-theme=dark] ol.steps li::before{color:#0d1b2e}
+ol.steps .if{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+.callout{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;padding:10px 14px;margin:10px 0;font-size:14.5px}
+.callout.guard{border-left-color:var(--warn);background:var(--warn-soft)}
+.decide{font-size:15px;margin:10px 0}
+/* mockup trước/sau */
+.mock{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;margin:10px 0}
+.mcol h5{margin:0 0 8px;font-size:13px;color:var(--muted);text-align:center;font-weight:650}
+.phone{max-width:290px;margin:0 auto;border:1.5px solid var(--line);border-radius:30px;padding:12px 11px 16px;background:var(--panel)}
+.notch{width:56px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 10px}
+.screen{background:var(--bg);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:9px;min-height:300px;font-size:12.5px;line-height:1.45}
+.el{border-radius:10px;padding:8px 10px;border:1px solid var(--line);position:relative}
+.el.hd{border:0;padding:2px 2px 4px;font-weight:650;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.el.hd span+span{color:var(--muted);font-weight:500;font-size:12px}
+.el.amt small{display:block;color:var(--muted);font-size:11.5px}.el.amt b{font-size:19px;font-variant-numeric:tabular-nums}
+.el.row{display:flex;justify-content:space-between;gap:8px}.el.row span+span{font-weight:650}
+.el.banner{background:var(--accent-soft);border-color:transparent;color:var(--accent);font-weight:600}
+.el.btn{background:var(--ink);color:var(--bg);text-align:center;font-weight:650;border-color:transparent}
+.el.btn2{text-align:center;font-weight:600;color:var(--accent)}
+.el.input{display:flex;gap:6px;justify-content:center;border:0;padding:4px 0}
+.el.input i{width:28px;height:34px;border:1.5px solid var(--line);border-radius:7px}
+.el.muted{border:0;padding:0 2px;color:var(--muted);font-size:12px;text-align:center}
+.el.ghost{border-style:dashed;color:var(--faint);text-align:center}
+.el.on{outline:2px solid var(--a2);outline-offset:2px}
+.el.off{opacity:.45;text-decoration:line-through}
+.tagn{position:absolute;top:-10px;right:-8px;width:20px;height:20px;display:grid;place-items:center;background:var(--a2);color:#fff;font-size:11px;font-weight:700;border-radius:50%;text-decoration:none}
+ol.mnotes{margin:12px 0 0;padding:0;list-style:none;counter-reset:m;font-size:14px}
+ol.mnotes li{counter-increment:m;position:relative;padding:2px 0 6px 30px}
+ol.mnotes li::before{content:counter(m);position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:var(--a2);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+/* flow */
+.flow{display:flex;align-items:flex-start;overflow-x:auto;padding:6px 2px 8px;margin:8px 0}
+.fn{flex:1 0 140px;display:flex;flex-direction:column;gap:8px;min-width:140px}
+.fbox{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13.5px;background:var(--bg)}
+.fbox b{display:block;font-size:13.5px}.fbox small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.fbox.new{border-color:var(--a2);box-shadow:inset 3px 0 0 var(--a2)}
+.fbox.end{background:var(--ink);color:var(--bg);border-color:transparent}.fbox.end small{color:var(--bg);opacity:.75}
+.fbox.dec{border-style:dashed}
+.farr{flex:0 0 28px;align-self:flex-start;margin-top:14px;text-align:center;color:var(--faint);font-size:16px}
+.falt{border:1.5px dashed var(--bad);background:var(--bad-soft);border-radius:8px;padding:5px 8px;font-size:12.5px}
+.falt b{color:var(--bad)}
+/* funnel */
+.frow{display:grid;grid-template-columns:minmax(120px,30%) 1fr 70px 76px;gap:10px;align-items:center;margin:7px 0;font-size:13.5px}
+.frow.h{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:2px}
+.ftrack{height:22px;background:var(--panel);border-radius:4px}
+.ffill{height:100%;border-radius:0 4px 4px 0;background:var(--a1)}
+.ffill.bad{background:var(--bad)}
+.fv{text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
+.fc{text-align:right;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.fc.bad{color:var(--bad);font-weight:650}
+/* timeline */
+.tl{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;overflow-x:auto}
+.tlin{min-width:560px}
+.tlr{display:grid;grid-template-columns:220px 1fr;align-items:center;gap:12px;margin:7px 0;font-size:13.5px}
+.tlt{position:relative;height:24px;background:var(--panel);border-radius:4px}
+.tlr.h .tlt{background:none;height:16px}
+.tlr.h span.wk{position:absolute;font-size:11.5px;color:var(--muted);transform:translateX(-50%);white-space:nowrap}
+.tlb{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--a1);color:#fff;font-size:11.5px;font-weight:600;padding:0 7px;display:flex;align-items:center;white-space:nowrap;overflow:hidden}
+.tlb.new{background:var(--a2)}.tlb.risk{background:var(--warn)}.tlb.prep{background:var(--faint)}
+.tlm{position:absolute;top:2px;width:20px;height:20px;transform:translateX(-50%);display:grid;place-items:center;color:var(--ink);font-size:15px}
+:root[data-theme=dark] .tlb{color:#0d1b2e}
+@media (max-width:900px){
+ .flow{flex-direction:column;align-items:stretch}.fn{flex:0 0 auto;min-width:0}.farr{flex:0 0 auto;align-self:center;margin:2px 0;transform:rotate(90deg)}
+ .frow{grid-template-columns:minmax(90px,34%) 1fr 56px 60px;gap:6px}
+ .screen{min-height:0}.phone{max-width:300px}
+ .layout{grid-template-columns:1fr;gap:0}
+ nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 0;border-bottom:1px solid var(--line)}
+ nav.toc .h,nav.toc button{display:none}
+ nav.toc a{border:1px solid var(--line);border-radius:999px;white-space:nowrap;padding:3px 10px}
+ nav.toc a.on{border-color:var(--accent)}
+ .meta{grid-template-columns:1fr 1fr}
+ .bluf{grid-template-columns:1fr;gap:2px}.bluf dd{margin-bottom:8px}
+ h1{font-size:26px}.theme{position:static;margin-top:10px}
+ .tw table{min-width:600px}
+ .hint{display:block}
+}
+</style>
+</head>
+<body>
+<header class="top" id="top"></header>
+<div class="layout"><nav class="toc" id="toc"></nav><main id="main"></main></div>
+
+<script>
+/* ===================== CHỈ SỬA PHẦN NÀY ===================== */
+const DOC = {
+  eyebrow: "Chẩn đoán & đề xuất · PO",
+  version: "v1 · draft cho review",
+  title: "Chưa tăng hạn mức: khách không rút vì không biết mình còn hạn mức",
+  subtitle: "Phản hồi đề xuất “Tăng hạn mức tự động” của Head of Sales.",
+  bluf: [
+    ["Kết luận", "Chưa làm theo đề xuất. Phase 1: **hiện hạn mức còn lại trên màn hình chính**, và **thử tăng hạn mức cho nhóm đã dùng trên 80% hạn mức**, có nhóm đối chứng."],
+    ["Bằng chứng", "Nhóm được đề xuất mới dùng **35%** hạn mức. **46%** khách không rút thêm vì không biết mình còn hạn mức. Đợt tăng hạn mức thử năm ngoái: dư nợ chỉ **+6%**, nợ xấu **2,8% → 4,1%**."],
+    ["Làm ngay", "Data tính hạn mức còn trống của 18.000 khách (2 ngày). Hẹn Sales chốt lại target sau 4 tuần A/B."]
+  ],
+  kpis: [
+    { label: "Target của Sales", value: "+150 tỷ", note: "25% × 600 tỷ, trong 6 tháng" },
+    { label: "Đề xuất mang về", value: "11–22 tỷ", note: "7–14% target, ước từ đợt thử 500 khách", bad: true },
+    { label: "Không biết còn hạn mức", value: "46%", note: "khảo sát 200 khách" }
+  ],
+  sections: [
+    { id: "root-cause", title: "1. Root cause", blocks: [
+      { type: "bars", title: "Tăng hạn mức chỉ đạt 7–14% target", sub: "Dư nợ tăng thêm sau 6 tháng, tỷ đồng", unit: " tỷ", max: 150, rows: [
+        ["Target của Sales", 150], ["Ước tính cao", 21.6], ["Ước tính thấp", 10.8, "bad"] ],
+        read: "Cách tính: 180 tỷ × 6% = 10,8 tỷ sau 3 tháng; nhân đôi cho 6 tháng = 21,6 tỷ. Đợt thử chỉ có 500 khách do Risk chọn, nên số này chỉ để ước lượng." },
+      { type: "hypotheses", title: "Giả thuyết", rows: [
+        { id: "H1", text: "Khách **không biết mình còn hạn mức**", evidence: "46% khảo sát. Màn hình chính chỉ hiện khoản phải trả kỳ này.", test: "A/B hiện hạn mức còn lại, đo tỉ lệ khách rút thêm trong 30 ngày", level: "Cao" },
+        { id: "H2", text: "**Lãi/phí cao** nên khách không rút", evidence: "30% khảo sát. Chưa so với lãi thị trường.", test: "Tỉ lệ rút thêm của khách đã biết hạn mức, theo mức lãi", level: "Trung bình" },
+        { id: "H3", text: "**Hạn mức thấp** ở nhóm đã dùng trên 80%", evidence: "1.500 khách, 45 tỷ dư nợ. Nợ xấu 3,5%, cao hơn mức 3,0% của danh mục.", test: "Thử tăng hạn mức, có nhóm đối chứng", level: "Thấp" },
+        { id: "H4", text: "Chưa có nhu cầu vay", evidence: "24% khảo sát", test: "Ngoài phạm vi sản phẩm", level: "Thấp" } ] },
+      { type: "callout", tone: "guard", title: "Đợt thử 500 khách chưa đủ để kết luận", text: "Không có nhóm đối chứng, nên chưa biết nợ xấu tăng do tăng hạn mức hay do khoản vay đến kỳ trả. Với 500 khách, mức tăng 2,8% → 4,1% chưa có ý nghĩa thống kê." }
+    ]},
+    { id: "solution", title: "2. Solution", blocks: [
+      { type: "options", title: "Option và quyết định", rows: [
+        { id: "A", name: "Tăng tự động 50% cho 18.000 khách (đề xuất của Sales)", goal: "Không xử lý H1, H2. Ước tính +11 đến +22 tỷ", tradeoff: "Nợ xấu đợt thử tăng 1,3 điểm %. Cần Risk đổi chính sách hạn mức", reversible: "Khó: giảm lại hạn mức dễ gây khiếu nại", decision: "Chưa làm" },
+        { id: "B", name: "Hiện hạn mức còn lại trên màn hình chính", goal: "Xử lý H1, lý do lớn nhất. Cứ 1% hạn mức còn trống được rút thêm ≈ +3,3 tỷ", tradeoff: "Cần Tech làm màn hình. Chưa biết mức tăng thật", reversible: "Dễ (feature flag)", decision: "Làm Phase 1", pick: true },
+        { id: "C", name: "Thử tăng hạn mức cho nhóm dùng trên 80%", goal: "Xử lý H3. Tối đa thêm khoảng 28 tỷ hạn mức", tradeoff: "Quy mô nhỏ, không đủ đạt target. Đọc DPD30 thay vì chờ nợ xấu 12 tháng", reversible: "Dễ (dừng cấp thêm)", decision: "Làm Phase 1", pick: true } ],
+        decision: "**Đề xuất: B + C, chưa làm A.** B xử lý lý do lớn nhất mà không tăng rủi ro. C kiểm chứng tác động của việc tăng hạn mức, có đối chứng. Trade-off chấp nhận: khó đạt +25% trong 6 tháng, cần chốt lại target với Sales. Xem lại A khi nhóm này dùng trên 60% hạn mức, và C cho DPD30 không chênh quá 0,5 điểm % so với đối chứng." },
+      { type: "mockup", title: "Màn hình chính trước và sau option B", screens: [
+        { label: "Hiện tại", els: [
+          { k: "hd", t: "Xin chào, Minh", v: "🔔" },
+          { k: "amt", t: "Khoản phải trả kỳ này", v: "2.450.000đ" },
+          { k: "row", t: "Hạn thanh toán", v: "15/01" },
+          { k: "btn", t: "Thanh toán" },
+          { k: "ghost", t: "Lịch sử giao dịch" } ] },
+        { label: "Sau option B", els: [
+          { k: "hd", t: "Xin chào, Minh", v: "🔔" },
+          { k: "amt", t: "Hạn mức còn lại", v: "18.600.000đ", n: "Hạn mức còn lại lên đầu màn hình, cạnh khoản phải trả" },
+          { k: "row", t: "Khoản phải trả kỳ này", v: "2.450.000đ" },
+          { k: "row", t: "Hạn thanh toán", v: "15/01" },
+          { k: "banner", t: "Bạn còn 18,6 triệu hạn mức. Rút về tài khoản trong 1 phút →", n: "Banner chỉ hiện với nhóm test của A/B. Nhóm đối chứng giữ màn hình cũ" },
+          { k: "btn", t: "Thanh toán" } ] } ] }
+    ]},
+    { id: "measure", title: "3. Đo lường & rollout", blocks: [
+      { type: "timeline", title: "Rollout 9 tuần", weeks: 9, unit: "T", rows: [
+        ["Tính hạn mức còn trống, dựng đối chứng", 1, 1, "prep", "Data, Risk"],
+        ["B: hiện hạn mức (A/B 50/50)", 2, 5, "", "A/B"],
+        ["C: thử tăng hạn mức, nhóm dùng trên 80%", 5, 8, "new", "+25% mỗi bước"],
+        ["Review: mở rộng B, C hay xem lại A", 9] ] },
+      { type: "flow", title: "Cách chạy option C", nodes: [
+        { t: "1.500 khách", s: "Trả đúng hạn 3 kỳ, dùng trên 80% hạn mức" },
+        { t: "Risk chấm điểm", s: "Loại khách điểm thấp (OD-1)", tone: "dec" },
+        { t: "Chia 70/30", s: "30% giữ nguyên hạn mức làm đối chứng" },
+        { t: "Tăng 25% mỗi bước", s: "Mỗi bước cách 2 tuần", tone: "new", alt: "DPD30 chênh trên 0,5 điểm % hai tuần liền → dừng cấp thêm" },
+        { t: "Đọc kết quả tuần 8", s: "Dư nợ và DPD30 so với đối chứng", tone: "end" } ] },
+      { type: "outcomes", rows: [
+        { id: "G1", outcome: "Khách thấy hạn mức còn lại", metric: "% khách còn hạn mức mở màn hình hạn mức trong 30 ngày (leading)", baseline: "TBD, Data chốt 08/01", target: "Chốt sau baseline", owner: "PO" },
+        { id: "G2", outcome: "Khách rút thêm", metric: "% khách rút thêm trong 30 ngày, test vs đối chứng (leading)", baseline: "TBD, Data chốt 08/01", target: "Chốt sau baseline", owner: "PO" },
+        { id: "G3", outcome: "Dư nợ tăng thêm", metric: "Dư nợ nhóm 18.000 khách, test vs đối chứng, sau 6 tháng (lagging)", baseline: "180 tỷ", target: "Chốt sau 4 tuần A/B", owner: "PO" },
+        { id: "GR1", outcome: "Giữ chất lượng danh mục", metric: "Nợ xấu toàn danh mục", baseline: "3,0%", target: "≤ 5%", owner: "Risk", guardrail: true },
+        { id: "GR2", outcome: "Không đẩy khách vào nợ quá hạn", metric: "DPD30 nhóm C so với đối chứng", baseline: "TBD, Risk chốt 10/01", target: "Chênh ≤ 0,5 điểm %", owner: "Risk", guardrail: true } ] }
+    ]},
+    { id: "monitor", title: "4. Monitor & kiểm chứng", blocks: [
+      { type: "steps", title: "Kiểm chứng trước khi build", items: [
+        { title: "Tính hạn mức còn trống của 18.000 khách", ifelse: "Từ 300 tỷ trở lên → hạn mức không phải điểm nghẽn, ưu tiên B. Dưới 150 tỷ → nhóm này không đủ cho target, cần nguồn khác." },
+        { title: "Dựng nhóm đối chứng cho đợt thử 500 khách", ifelse: "Đối chứng cũng lên khoảng 4% → nợ xấu tăng do khoản vay đến kỳ, không do hạn mức. Đối chứng giữ 2,8% → tăng hạn mức có tác động thật, tiếp tục chưa làm A." },
+        { title: "A/B option B trong 4 tuần", ifelse: "Tỉ lệ rút thêm tăng rõ → H1 đúng, mở rộng. Không đổi → xem lại H2 và H4." } ] },
+      { type: "monitor", title: "Ngưỡng hành động (đề xuất, Risk chốt)", rows: [
+        ["Nợ xấu toàn danh mục", "Hằng tuần", "Từ 4,5% → dừng C", "—", "—"],
+        ["DPD30 nhóm C so với đối chứng", "Hằng tuần", "Chênh trên 0,5 điểm % hai tuần liền → dừng cấp thêm", "Chênh 0,3–0,5 điểm % → siết điều kiện chọn khách", "Chênh dưới 0,2 điểm % sau 8 tuần → mở rộng C"],
+        ["Tỉ lệ rút thêm, nhóm B so với đối chứng", "Hằng tuần", "—", "Chênh dưới 1 điểm % sau 4 tuần → đổi vị trí hoặc nội dung banner", "Chênh từ 3 điểm % → bật cho 100% khách"] ] },
+      { type: "callout", tone: "guard", title: "Dấu hiệu chọn sai nguyên nhân", text: "Khách đã thấy hạn mức (G1 đạt) mà không rút thêm → vấn đề là giá hoặc nhu cầu; chuyển sang xem lại lãi/phí với Finance. C làm khách rút nhiều hơn nhưng DPD30 cũng tăng → khách vay để trả nợ nơi khác; dừng tăng hạn mức." }
+    ]},
+    { id: "decisions", title: "5. Open decisions", blocks: [
+      { type: "decisions", title: "", rows: [
+        ["OD-1", "Tiêu chí chọn khách và mức tăng mỗi bước cho option C", "Risk lead", "10/01", "Chưa làm được C"],
+        ["OD-2", "Tăng hạn mức có cần khách đồng ý trước theo quy định không?", "Compliance", "10/01", "Chưa làm được C, và mọi bản tự động của A"],
+        ["OD-3", "Effort để hiện hạn mức còn lại theo thời gian thực", "Tech Lead", "08/01", "Chưa làm được B"],
+        ["OD-4", "Sales đồng ý chốt lại target sau 4 tuần A/B?", "Head of Sales + PO", "Họp review tới", "Hai team lệch kỳ vọng"],
+        ["OD-5", "Có thử giảm lãi/phí cho nhóm trả đúng hạn không?", "Finance + Risk", "Sau tuần 4", "Không ảnh hưởng Phase 1"] ] },
+      { type: "details", summary: "Số liệu gốc và giả định", blocks: [
+        { type: "table", head: ["Chỉ số", "Giá trị", "Cách tính"], rows: [
+          ["Target dư nợ tăng thêm", "150 tỷ", "25% × 600 tỷ"],
+          ["Hạn mức của nhóm 18.000 khách", "~514 tỷ", "180 tỷ ÷ 35% (dùng trung vị, Data cần xác nhận)"],
+          ["Hạn mức còn trống", "~334 tỷ", "514 − 180. Target cần khoảng 45% phần này"],
+          ["Dư nợ tăng thêm theo đợt thử", "10,8–21,6 tỷ", "180 tỷ × 6% sau 3 tháng; nhân đôi cho 6 tháng"],
+          ["Nợ xấu nhóm dùng trên 80% hạn mức, chưa trả đúng hạn 3 kỳ", "~9,1%", "(4.000 × 7,0% − 1.500 × 3,5%) ÷ 2.500"],
+          ["Hạn mức tối đa thêm cho option C", "~28 tỷ", "45 tỷ ÷ 80% = 56 tỷ hạn mức, tăng 50%"] ],
+          note: "Dư nợ trong trang này là dư nợ ròng (đã trừ phần khách trả trong kỳ). Chưa biết: hạn mức còn trống thật, cách Risk đo nợ xấu ở đợt thử (nợ xấu 12 tháng không đo được sau 3 tháng)." } ] }
+    ]}
+  ]
+};
+/* ===================== HẾT PHẦN CẦN SỬA ===================== */
+
+const STATUS={new:["new","Làm mới"],adj:["adj","Có sẵn, cần chỉnh"],reuse:["","Dùng lại"],open:["open","Chưa chốt"]};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`(.+?)`/g,"<code>$1</code>").replace(/\[\^(\d+)\]/g,'<sup><a href="#ref-$1">[$1]</a></sup>');
+const col=i=>`var(--a${i})`;
+const actor=i=>!DOC.actors?"":`<span class="actor"><span class="dot" style="background:${col(i)}"></span>${esc(DOC.actors[i])}</span>`;
+const plural=(n,w)=>`${n} ${w}${n>1?"s":""}`;
+const table=(head,rows)=>`<div class="tw"><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+const h3=t=>t?`<h3>${esc(t)}</h3>`:"";
+const lvlCls=l=>/^cao$/i.test(l)?"hi":"";
+const vfmt=(v,u)=>String(v).replace(".",",")+(u||"");
+const openCount=()=>DOC.sections.flatMap(s=>s.blocks).filter(b=>b.type==="decisions").reduce((n,b)=>n+b.rows.length,0);
+
+const R={
+ text:b=>`<p class="lead">${b.html}</p>`,
+ value:b=>h3(b.title)+table(["Bên","Hôm nay","Sau khi có tính năng"],b.rows.map(r=>`<tr><td class="id">${md(r[0])}</td><td>${md(r[1])}</td><td>${md(r[2])}</td></tr>`)),
+ outcomes:b=>{const g=b.rows.some(r=>r.guardrail);return h3(b.title)+table(["ID","Outcome","Metric","Baseline","Target","Owner"],b.rows.map(r=>`<tr><td class="id">${esc(r.id)}${r.guardrail?' <span class="pill guard">Guardrail</span>':""}</td><td>${md(r.outcome)}</td><td>${md(r.metric)}</td><td class="${String(r.baseline).length<=12?"nw":""}">${md(r.baseline)}</td><td class="${String(r.target).length<=12?"nw":""}">${md(r.target)}</td><td>${md(r.owner)}</td></tr>`))+(g?"":'<p class="pill open">Thiếu guardrail metric</p>')},
+ sequence:b=>{const n=DOC.actors.length,gc=`grid-template-columns:repeat(${n},1fr)`;
+  const lives=DOC.actors.map((_,i)=>`<div class="life" style="left:${(i+.5)/n*100}%"></div>`).join("");
+  const rows=b.steps.map(s=>{
+   if(s.error)return `<div class="srow" style="${gc}"><div class="err"><b>Nhánh lỗi · Nếu ${md(s.error)}</b><br>→ ${md(s.then)}</div></div>`;
+   if(s.switch)return `<div class="srow" style="${gc}"><div class="sw">⇄ ${md(s.switch)}</div></div>`;
+   if(s.self!=null)return `<div class="srow" style="${gc}"><div class="self" style="--c:${col(s.self)};grid-column:${s.self+1}">${s.code?`<span class="code">${esc(s.code)}</span>`:""}${md(s.text)}</div></div>`;
+   const a=Math.min(s.from,s.to),z=Math.max(s.from,s.to),dir=s.to>s.from?"r":"l";
+   const L=(a+.5)/n*100,W=(z-a)/n*100,Rm=100-(z+.5)/n*100;
+   const lab=dir==="r"?`margin-left:calc(${L}% + 4px)`:`margin-right:calc(${Rm}% + 4px)`;
+   return `<div class="arow" style="--c:${col(s.from)}"><div class="alab ${dir}" style="${lab}">${s.code?`<span class="code">${esc(s.code)}</span>`:""}${md(s.text)}</div><div class="aline ${s.kind||""} ${dir}" style="margin-left:${L}%;width:${W}%"></div></div>`}).join("");
+  return h3(b.title)+`<p class="hint">Cuộn ngang để xem đủ sơ đồ →</p><div class="seq"><div class="seq-in">${lives}<div class="lanes" style="${gc}">${DOC.actors.map((a,i)=>`<div class="lane"><span class="dot" style="background:${col(i)}"></span>${esc(a)}</div>`).join("")}</div>${rows}</div>
+  <div class="legend"><span><i></i>Gửi yêu cầu (màu theo bên gửi)</span><span><i style="border-top-style:dashed"></i>Phản hồi</span><span><i style="border-top-style:dotted"></i>Bất đồng bộ</span><span><i style="border:1.5px dashed var(--bad);height:10px;border-radius:3px"></i>Nhánh lỗi</span></div></div>`},
+ compare:b=>h3(b.title)+table(["Bước",...b.cols.map(esc)],b.rows.map(r=>`<tr><td class="id">${md(r[0])}</td>${r.slice(1).map(c=>`<td class="${/^giống nhau$/i.test(c)?"muted":""}">${md(c)}</td>`).join("")}</tr>`)),
+ scope:b=>{const cnt={};b.modules.forEach(m=>m.items.forEach(it=>cnt[it[2]]=(cnt[it[2]]||0)+1));
+  const sum=`<div class="summary">${Object.keys(STATUS).filter(k=>cnt[k]).map(k=>`<span class="pill ${STATUS[k][0]}">${STATUS[k][1]} · ${cnt[k]}</span>`).join("")}</div>`;
+  const rows=b.modules.flatMap((m,i)=>m.items.map((it,j)=>`<tr>${j===0?`<td rowspan="${m.items.length}" class="mod"><span class="num">${i+1}</span>${esc(m.name)}<small>Xong khi: ${md(m.done)}</small></td>`:""}<td>${md(it[0])}</td><td>${actor(it[1])}</td><td><span class="pill ${STATUS[it[2]][0]}">${STATUS[it[2]][1]}</span></td><td>${esc(it[3])}</td></tr>`));
+  return h3(b.title||"In scope")+sum+table(["Module","Việc","Bên làm","Hiện trạng","Phase"],rows)+(b.nonScope?`<h3>Out of scope</h3><ul class="plain">${b.nonScope.map(x=>`<li>${md(x)}</li>`).join("")}</ul>`:"")},
+ states:b=>h3(b.title)+table(["Chuyển trạng thái","Điều kiện phải đạt","Không đạt thì"],b.rows.map(r=>`<tr><td class="id">${md(r[0])}</td><td>${md(r[1])}</td><td>${md(r[2])}</td></tr>`)),
+ process:b=>h3(b.title)+`<div class="proc">${b.steps.map((s,i)=>`<div class="card" style="--c:${col(s[0])}"><div class="who"><span class="num">${i+1}</span>${esc(DOC.actors[s[0]])}</div>${md(s[1])}</div>`).join("")}</div>`+(b.onError?`<p class="onerr"><b>Khi lỗi:</b> ${md(b.onError)}</p>`:""),
+ rules:b=>b.groups.map(g=>h3(g.title)+table(["ID","Rule","Kết quả"],g.rows.map(r=>`<tr><td class="id">${esc(r[0])}</td><td>${md(r[1])}</td><td>${md(r[2])}</td></tr>`))).join(""),
+ ac:b=>h3(b.title||"Acceptance criteria")+b.items.map((a,i)=>`<div class="ac"><div><b>AC-${i+1}</b></div><div><b>Given</b>${md(a.given)}</div><div><b>When</b>${md(a.when)}</div><div><b>Then</b>${md(a.then)}</div></div>`).join(""),
+ risks:b=>h3(b.title||"Risks")+table(["Risk","Impact","Mitigation","Owner"],b.rows.map(r=>`<tr><td>${md(r[0])}</td><td>${md(r[1])}</td><td>${md(r[2])}</td><td>${md(r[3])}</td></tr>`)),
+ decisions:b=>`<div id="open-decisions"></div>`+h3(b.title??"Open decisions")+table(["ID","Câu hỏi","Owner","Hạn chốt","Ảnh hưởng nếu trễ"],b.rows.map(r=>`<tr><td class="id">${esc(r[0])}</td><td>${md(r[1])}</td><td>${md(r[2])}</td><td>${md(r[3])}</td><td>${md(r[4])}</td></tr>`)),
+ kpis:b=>`<div class="kpis">${b.items.map(k=>`<div class="kpi ${k.bad?"bad":""}"><small>${md(k.label)}</small><b>${md(k.value)}</b><span>${md(k.note)}</span></div>`).join("")}</div>`,
+ bars:b=>{const mx=b.max||Math.max(...b.rows.map(r=>r[1]));
+  return `<div class="chart"><h4>${md(b.title)}</h4>${b.sub?`<p class="sub">${md(b.sub)}</p>`:""}${b.rows.map(r=>`<div class="brow"><span>${md(r[0])}</span><div class="btrack"><div class="bfill ${r[2]==="bad"?"bad":""}" tabindex="0" data-tip="${esc(r[0])}: ${vfmt(r[1],b.unit)}" style="width:${Math.max(1,r[1]/mx*100)}%"></div></div><span class="bval">${vfmt(r[1],b.unit)}</span></div>`).join("")}
+  ${b.read?`<p class="read">${md(b.read)}</p>`:""}<details><summary>Xem dạng bảng</summary>${table(["Nhóm",`<span class="n">Giá trị</span>`],b.rows.map(r=>`<tr><td>${md(r[0])}</td><td class="n">${vfmt(r[1],b.unit)}</td></tr>`))}</details></div>`},
+ hypotheses:b=>{const hi=b.rows.filter(r=>/^cao$/i.test(r.level)).length;
+  return h3(b.title)+(hi>1?`<p class="warnline">Có ${hi} giả thuyết mức "Cao": cần xếp thứ tự, tối đa 1 mức Cao</p>`:"")+table(["ID","Giả thuyết","Bằng chứng hiện có","Kiểm bằng","Khả năng"],b.rows.map(r=>`<tr class="${/loại/i.test(r.level)?"dim":""}"><td class="id">${esc(r.id)}</td><td>${md(r.text)}</td><td>${md(r.evidence)}</td><td>${md(r.test)}</td><td><span class="lvl ${lvlCls(r.level)}">${esc(r.level)}</span></td></tr>`))},
+ options:b=>h3(b.title)+table(["Option","Phục vụ goal thế nào","Trade-off","Đảo ngược được?","Quyết định"],b.rows.map(r=>`<tr class="${r.pick?"pick":""}"><td><b>${esc(r.id)}.</b> ${md(r.name)}</td><td>${md(r.goal)}</td><td>${md(r.tradeoff)}</td><td>${md(r.reversible)}</td><td><span class="pill ${r.pick?"new":"open"}">${esc(r.decision)}</span></td></tr>`))+(b.decision?`<p class="decide">${md(b.decision)}</p>`:""),
+ steps:b=>h3(b.title)+`<ol class="steps">${b.items.map(s=>`<li><b>${md(s.title)}</b><span class="if">${md(s.ifelse)}</span></li>`).join("")}</ol>`,
+ monitor:b=>h3(b.title)+table(["Metric","Cadence","Rollback / dừng","Iterate","Scale"],b.rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i?"":"id"}">${md(c)}</td>`).join("")}</tr>`)),
+ callout:b=>`<div class="callout ${b.tone||""}">${b.title?`<b>${md(b.title)}:</b> `:""}${md(b.text)}</div>`,
+ list:b=>h3(b.title)+`<ul class="plain">${b.items.map(x=>`<li>${md(x)}</li>`).join("")}</ul>`,
+ table:b=>h3(b.title)+table(b.head.map((h,i)=>(b.num||[]).includes(i)?`<span class="n">${esc(h)}</span>`:esc(h)),b.rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${(b.num||[]).includes(i)?"n":""}">${md(c)}</td>`).join("")}</tr>`))+(b.note?`<p class="onerr">${md(b.note)}</p>`:""),
+ mockup:b=>{let k=0;const notes=[];
+  const el=e=>{const on=e.n!=null;if(on){k++;notes.push(e.n)}
+   const tag=on?`<span class="tagn">${k}</span>`:"";
+   const inner=e.k==="amt"?`<small>${md(e.t)}</small><b>${md(e.v||"")}</b>`:(e.k==="hd"||e.k==="row")?`<span>${md(e.t)}</span><span>${md(e.v||"")}</span>`:e.k==="input"?"<i></i>".repeat(e.v||6):md(e.t);
+   return `<div class="el ${e.k==="card"?"tile":esc(e.k)} ${on?"on":""} ${e.off?"off":""}">${tag}${inner}</div>`};
+  const cols=b.screens.map(s=>`<div class="mcol"><h5>${md(s.label)}</h5><div class="phone"><div class="notch"></div><div class="screen">${s.els.map(el).join("")}</div></div></div>`).join("");
+  return h3(b.title)+`<div class="mock">${cols}</div>`+(notes.length?`<ol class="mnotes">${notes.map(n=>`<li>${md(n)}</li>`).join("")}</ol>`:"")},
+ flow:b=>h3(b.title)+`<div class="flow">${b.nodes.map((n,i)=>(i?`<div class="farr">→</div>`:"")+`<div class="fn"><div class="fbox ${esc(n.tone||"")}"><b>${md(n.t)}</b>${n.s?`<small>${md(n.s)}</small>`:""}</div>${n.alt?`<div class="falt"><b>Nếu</b> ${md(n.alt)}</div>`:""}</div>`).join("")}</div>`,
+ funnel:b=>{const v=b.rows.map(r=>r[1]),top=v[0],conv=v.map((x,i)=>i?x/v[i-1]:1),worst=conv.indexOf(Math.min(...conv.slice(1)));
+  const f=x=>Number(x).toLocaleString("vi-VN"),p=x=>(x*100).toFixed(0)+"%";
+  return `<div class="chart"><h4>${md(b.title)}</h4>${b.sub?`<p class="sub">${md(b.sub)}</p>`:""}<div class="frow h"><span>Bước</span><span></span><span class="fv" style="font-weight:600">Số lượng</span><span class="fc">Qua bước</span></div>${b.rows.map((r,i)=>`<div class="frow"><span>${md(r[0])}</span><div class="ftrack"><div class="ffill ${i===worst?"bad":""}" style="width:${Math.max(1,r[1]/top*100)}%"></div></div><span class="fv">${f(r[1])}</span><span class="fc ${i===worst?"bad":""}">${i?p(conv[i]):"—"}</span></div>`).join("")}
+  ${b.read?`<p class="read">${md(b.read)}</p>`:""}</div>`},
+ timeline:b=>{const W=b.weeks,x=w=>((w-1)/W*100);
+  const head=`<div class="tlr h"><span></span><div class="tlt">${Array.from({length:W},(_,i)=>`<span class="wk" style="left:${x(i+1)+50/W}%">${esc((b.unit||"T")+(i+1))}</span>`).join("")}</div></div>`;
+  const rows=b.rows.map(r=>`<div class="tlr"><span>${md(r[0])}</span><div class="tlt">${r[2]==null?`<span class="tlm" style="left:${x(r[1])+50/W}%" title="${esc(r[0])}">◆</span>`:`<div class="tlb ${esc(r[3]||"")}" style="left:${x(r[1])}%;width:${(r[2]-r[1]+1)/W*100}%">${md(r[4]||"")}</div>`}</div></div>`).join("");
+  return h3(b.title)+`<div class="tl"><div class="tlin">${head}${rows}</div></div>`+(b.note?`<p class="onerr">${md(b.note)}</p>`:"")},
+ details:b=>`<details class="box"><summary>${md(b.summary)}</summary>${(b.blocks||[]).map(x=>R[x.type]?R[x.type](x):"").join("")}</details>`
+};
+
+function render(){
+ const oc=openCount();
+ const bluf=Array.isArray(DOC.bluf)?DOC.bluf:[["TL;DR",DOC.bluf.tldr],["Phase 1 gồm",DOC.bluf.phase1],["Ask",DOC.bluf.ask]];
+ document.title=DOC.title;
+ document.getElementById("top").innerHTML=`
+  <button class="theme" id="theme">Light / dark</button>
+  <div class="chips"><span class="chip k">${esc(DOC.eyebrow)}</span><span class="chip">${esc(DOC.version)}</span>${oc?`<span class="chip">${plural(oc,"open decision")}</span>`:""}</div>
+  <h1>${esc(DOC.title)}</h1>${DOC.subtitle?`<p class="subtitle">${md(DOC.subtitle)}</p>`:""}
+  ${DOC.scope?`<div class="scope">${DOC.scope.map(s=>`<span class="${s.out?"out":""}"><b>${esc(s.tag)}</b>${md(s.text)}</span>`).join("")}</div>`:""}
+  <dl class="bluf">${bluf.map(r=>`<dt>${esc(r[0])}</dt><dd>${md(r[1])}</dd>`).join("")}${oc?`<dt>Cần chốt</dt><dd>${plural(oc,"open decision")}, xem <a href="#open-decisions">bảng Open decisions</a></dd>`:""}</dl>
+  ${DOC.kpis?R.kpis({items:DOC.kpis}):""}
+  ${DOC.meta?`<div class="meta">${DOC.meta.map(m=>`<div><small>${esc(m[0])}</small>${md(m[1])}</div>`).join("")}</div>`:""}
+  ${DOC.changelog?`<details class="box"><summary>Changelog</summary><ul class="plain">${DOC.changelog.map(c=>`<li>${md(c)}</li>`).join("")}</ul></details>`:""}`;
+ const secs=[...DOC.sections];
+ if(DOC.refs?.length)secs.push({id:"refs",title:`${secs.length+1}. References`,blocks:[{type:"refs"}]});
+ document.getElementById("toc").innerHTML=`<div class="h">Contents</div>${secs.map(s=>`<a href="#${s.id}">${esc(s.title)}</a>`).join("")}<button id="xall">Mở tất cả chi tiết</button>`;
+ document.getElementById("main").innerHTML=secs.map(s=>`<section id="${s.id}"><h2>${esc(s.title)}</h2>${s.blocks.map(b=>b.type==="refs"?`<ol class="refs">${DOC.refs.map((r,i)=>`<li id="ref-${i+1}">${md(r)}</li>`).join("")}</ol>`:(R[b.type]?R[b.type](b):`<p class="pill open">Component không tồn tại: ${esc(b.type)}</p>`)).join("")}</section>`).join("");
+ const links=[...document.querySelectorAll("#toc a")];
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));const on=links.find(a=>a.classList.contains("on")),t=document.getElementById("toc");if(on&&t.scrollWidth>t.clientWidth)t.scrollLeft=on.offsetLeft-16}}),{rootMargin:"-20% 0px -70% 0px"});
+ document.querySelectorAll("main>section").forEach(s=>io.observe(s));
+ document.getElementById("xall").onclick=()=>{const d=[...document.querySelectorAll("details")],open=!d.every(x=>x.open);d.forEach(x=>x.open=open)};
+ const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+ const root=document.documentElement,saved=store.get("prd-theme");
+ if(saved)root.dataset.theme=saved;else if(matchMedia("(prefers-color-scheme: dark)").matches)root.dataset.theme="dark";
+ document.getElementById("theme").onclick=()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";store.set("prd-theme",root.dataset.theme)};
+}
+render();
+</script>
+</body>
+</html>
