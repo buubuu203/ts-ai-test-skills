@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRD</title>
+<!--
+  CÁCH DÙNG
+  1. Chỉ sửa object DOC trong thẻ <script> ở cuối file. Không cần sửa HTML hay CSS.
+  2. Section nào không dùng thì xoá khỏi DOC.sections. TOC tự cập nhật.
+  3. Định dạng trong mọi ô chữ: **đậm**, `code`, footnote [^1] (trỏ tới DOC.refs).
+  4. Tối đa 4 actor. Màu actor đi theo thứ tự khai báo, dùng chung cho sequence, scope, process.
+  Component: text, value, outcomes, sequence, compare, scope, states, process, rules, ac, risks, decisions.
+-->
+<style>
+:root{color-scheme:light;
+ --bg:#ffffff;--panel:#f7f7f5;--line:#e5e4df;--ink:#191919;--muted:#666;--faint:#9a9a95;
+ --accent:#1f63b8;--accent-soft:#e8f0fb;--warn:#a96800;--warn-soft:#fff4de;--bad:#b3261e;--bad-soft:#fdecea;
+ --a0:#191919;--a1:#257de0;--a2:#f47230;--a3:#00b894;}
+:root[data-theme=dark]{color-scheme:dark;
+ --bg:#151515;--panel:#1e1e1e;--line:#333;--ink:#efefef;--muted:#a3a3a3;--faint:#777;
+ --accent:#7fb3f5;--accent-soft:#1d2a3b;--warn:#f0b54a;--warn-soft:#33290f;--bad:#ff8a80;--bad-soft:#3a1d1b;
+ --a0:#efefef;--a1:#338ced;--a2:#e76624;--a3:#00a888;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+code{font:12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+sup a{text-decoration:none;font-size:11px;margin-left:1px}
+.top{max-width:1240px;margin:0 auto;padding:28px 24px 8px;position:relative}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{font-size:12.5px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:3px 11px;background:var(--panel)}
+.chip.k{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.theme{position:absolute;right:24px;top:24px;font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer}
+h1{font-size:34px;line-height:1.2;margin:14px 0 6px;letter-spacing:-.01em;text-wrap:balance;max-width:900px}
+.subtitle{color:var(--muted);font-size:17px;margin:0 0 16px}
+.scope{display:flex;flex-wrap:wrap;gap:8px}
+.scope span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.scope b{color:var(--accent);margin-right:4px}.scope .out b{color:var(--muted)}
+.bluf{margin-top:20px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:16px 18px;display:grid;grid-template-columns:150px 1fr;gap:10px 16px}
+.bluf dt{font-weight:650}.bluf dd{margin:0}
+.meta{margin-top:14px;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.meta div{padding:10px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.meta small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+details.box{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+details.box>summary{cursor:pointer;font-weight:600}
+.layout{max-width:1240px;margin:0 auto;padding:12px 24px 80px;display:grid;grid-template-columns:200px 1fr;gap:40px}
+nav.toc{position:sticky;top:16px;align-self:start;font-size:14px}
+nav.toc .h{font-size:12px;font-weight:650;color:var(--muted);margin:16px 0 8px}
+nav.toc a{display:block;color:var(--muted);text-decoration:none;padding:4px 10px;border-left:2px solid var(--line)}
+nav.toc a.on{color:var(--accent);border-left-color:var(--accent);font-weight:600}
+nav.toc button{margin-top:14px;font:inherit;font-size:13px;border:0;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:5px 12px;cursor:pointer}
+main{min-width:0}
+main>section{padding-top:8px;margin-bottom:28px}
+h2{font-size:26px;margin:18px 0 10px;letter-spacing:-.01em}
+h3{font-size:16px;margin:22px 0 8px}
+.lead{max-width:860px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-size:12.5px;color:var(--muted);font-weight:600;background:var(--panel);padding:9px 12px;white-space:nowrap}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+td.id{font-weight:650;white-space:nowrap}
+.muted{color:var(--faint)}
+.pill{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:1px 9px;white-space:nowrap;border:1px solid var(--line)}
+.pill.new{background:var(--accent);color:#fff;border-color:transparent}
+:root[data-theme=dark] .pill.new{color:#0d1b2e}
+.pill.adj{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.pill.open{border-style:dashed;color:var(--muted)}
+.pill.guard{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.actor{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.summary{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.mod{font-weight:650}.mod small{display:block;font-weight:400;font-style:italic;color:var(--muted);margin-top:4px}
+.num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:11.5px;margin-right:6px}
+/* sequence */
+.seq{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--panel);overflow-x:auto}
+.seq-in{min-width:640px;position:relative}
+.lanes,.srow{display:grid}
+.lanes{margin-bottom:6px}
+.lane{justify-self:center;font-size:13px;font-weight:650;padding:5px 14px;border-radius:999px;background:var(--bg);border:1px solid var(--line);display:flex;gap:6px;align-items:center}
+.life{position:absolute;top:40px;bottom:0;width:0;border-left:1.5px dashed var(--line)}
+.srow{position:relative;min-height:38px;align-items:end;padding:4px 0}
+.arow{display:block;position:relative;padding:6px 0 10px;z-index:1}
+.alab{font-size:13px;line-height:1.4;max-width:62%}
+.alab.l{margin-left:auto;text-align:right}
+.aline{position:relative;height:0;border-top:2px solid var(--c);margin-top:4px}
+.aline.res{border-top-style:dashed}.aline.async{border-top-style:dotted;border-top-width:2.5px}
+.aline::after{content:"";position:absolute;top:-7px;border:6px solid transparent}
+.aline.r::after{right:-3px;border-left-color:var(--c);border-right:0}
+.aline.l::after{left:-3px;border-right-color:var(--c);border-left:0}
+.code{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:0 7px;margin-right:6px;background:var(--bg);border:1.5px solid var(--c);color:var(--ink)}
+.self{justify-self:center;width:170%;max-width:300px;background:var(--bg);border:1.5px solid var(--c);border-radius:8px;padding:6px 10px;font-size:13px;z-index:1}
+.err{grid-column:1/-1;background:var(--bad-soft);border:1.5px dashed var(--bad);border-radius:8px;padding:6px 10px;font-size:13px;z-index:1;margin:4px 0}
+.err b{color:var(--bad)}
+.sw{grid-column:1/-1;text-align:center;font-size:12.5px;font-weight:600;color:var(--muted);background:var(--bg);border-radius:6px;padding:4px;z-index:1;margin:4px 0}
+.hint{display:none;font-size:12px;color:var(--faint);margin:0 0 6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:26px;vertical-align:middle;margin-right:6px;border-top:2px solid var(--muted)}
+/* process */
+.proc{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(170px,1fr);gap:22px;overflow-x:auto;padding:2px 2px 6px}
+.card{position:relative;border:1px solid var(--line);border-top:3px solid var(--c);border-radius:10px;padding:10px 12px;font-size:13.5px;background:var(--bg)}
+.card:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:40%;color:var(--faint)}
+.card .who{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.onerr{font-size:14px;margin:8px 0 0}
+ul.plain{margin:6px 0;padding-left:20px}
+.ac{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:14px}
+.ac b{display:inline-block;min-width:56px;color:var(--accent)}
+ol.refs{padding-left:22px}
+@media (max-width:900px){
+ .layout{grid-template-columns:1fr;gap:0}
+ nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 0;border-bottom:1px solid var(--line)}
+ nav.toc .h,nav.toc button{display:none}
+ nav.toc a{border:1px solid var(--line);border-radius:999px;white-space:nowrap;padding:3px 10px}
+ nav.toc a.on{border-color:var(--accent)}
+ .meta{grid-template-columns:1fr 1fr}
+ .bluf{grid-template-columns:1fr;gap:2px}.bluf dd{margin-bottom:8px}
+ h1{font-size:26px}.theme{position:static;margin-top:10px}
+ .tw table{min-width:600px}
+ .hint{display:block}
+}
+</style>
+</head>
+<body>
+<header class="top" id="top"></header>
+<div class="layout"><nav class="toc" id="toc"></nav><main id="main"></main></div>
+
+<script>
+/* ===================== CHỈ SỬA PHẦN NÀY ===================== */
+const DOC = {
+  eyebrow: "PRD · Draft cho review",
+  version: "v0.1 · 24/12/2026 · draft",
+  title: "Nhắc mua lại sản phẩm tiêu dùng định kỳ",
+  subtitle: "Nhắc đúng lúc khách sắp dùng hết, cho mua lại bằng một chạm.",
+  scope: [
+    { tag: "Phase 1", text: "Push nhắc · Mua lại 1 chạm · Đo phễu" },
+    { tag: "Phase 2", text: "Đăng ký giao định kỳ" },
+    { tag: "Ngoài phạm vi", text: "Giá riêng cho khách định kỳ", out: true }
+  ],
+  bluf: {
+    tldr: "Khách mua lại nhóm hàng tiêu dùng theo chu kỳ khá đều, nhưng khoảng 40% đơn lặp lại diễn ra ở kênh khác [^1]. Phase 1 nhắc trước thời điểm hết hàng và rút ngắn luồng mua lại.",
+    phase1: "Job dự đoán chu kỳ hằng ngày, push nhắc có deeplink, màn giỏ điền sẵn, dashboard phễu.",
+    ask: "**Tech Lead:** confirm feasibility của job hằng ngày trước 15/01. **Data:** chốt cách tính baseline (xem OD-3)."
+  },
+  meta: [["Owner", "PO · [tên]"], ["Reviewer", "Tech Lead · Designer"], ["Status", "Draft"], ["Target release", "Q1/2027"]],
+  changelog: ["v0.1 · 24/12/2026 · Bản đầu cho review"],
+
+  actors: ["Khách hàng", "App", "Backend", "Notification"],   // tối đa 4, thứ tự = màu
+
+  sections: [
+    { id: "context", title: "1. Context & Problem", blocks: [
+      { type: "text", html: "Nhóm hàng tiêu dùng (tã, sữa, thức ăn thú cưng) có chu kỳ mua lặp lại ổn định. Khách hiện phải tự nhớ lúc hết hàng và tự tìm lại sản phẩm, nên dễ mua ở kênh khác." },
+      { type: "value", title: "Value cho từng bên", rows: [
+        ["Khách hàng", "Tự nhớ lúc hết hàng, tìm lại sản phẩm, thêm vào giỏ", "Được nhắc trước 2–3 ngày, mua lại trong ≤ 3 thao tác"],
+        ["Business", "Khoảng 40% đơn lặp lại diễn ra ở kênh khác [^1]", "Giữ được đơn lặp lại, tăng tần suất mua"],
+        ["Vận hành", "Không dự báo được nhu cầu lặp lại", "Có dữ liệu chu kỳ để dự báo tồn kho"]
+      ]}
+    ]},
+    { id: "outcomes", title: "2. Desired Outcomes", blocks: [
+      { type: "outcomes", rows: [
+        { id: "G1", outcome: "Khách mua lại ở kênh mình nhiều hơn", metric: "Repeat purchase rate 60 ngày", baseline: "38% [^1]", target: "45%", owner: "PO" },
+        { id: "G2", outcome: "Mua lại nhanh hơn", metric: "% đơn lặp lại đi qua luồng 1 chạm", baseline: "—", target: "30%", owner: "PO" },
+        { id: "GR1", outcome: "Không làm phiền khách", metric: "Tỉ lệ opt-out push / tháng", baseline: "1,2%", target: "≤ 1,5%", owner: "CRM", guardrail: true }
+      ]}
+    ]},
+    { id: "flow", title: "3. User Flow", blocks: [
+      { type: "text", html: "Luồng chính: từ lúc hệ thống xác định khách sắp hết hàng đến lúc đặt đơn mua lại." },
+      { type: "sequence", steps: [
+        { self: 2, code: "B1", text: "Job hằng ngày: tính ngày dự kiến hết hàng cho từng khách × sản phẩm" },
+        { from: 2, to: 3, code: "B2", text: "Gửi yêu cầu nhắc cho khách đến hạn (D-3)" },
+        { from: 3, to: 0, kind: "async", code: "B3", text: "Push: “Sắp hết [sản phẩm]? Mua lại 1 chạm”" },
+        { error: "khách đã mua lại trong 7 ngày hoặc đã tắt nhắc", then: "Không gửi push, ghi log lý do bỏ qua" },
+        { from: 0, to: 1, code: "B4", text: "Bấm push, mở màn mua lại" },
+        { from: 1, to: 2, code: "B5", text: "Lấy giỏ điền sẵn: sản phẩm, số lượng lần trước, giá hiện tại" },
+        { from: 2, to: 1, kind: "res", code: "B6", text: "Trả giỏ, đánh dấu sản phẩm hết hàng" },
+        { error: "sản phẩm hết hàng", then: "Hiện tối đa 3 gợi ý cùng nhóm, không tự thay thế" },
+        { from: 0, to: 1, code: "B7", text: "Xác nhận đặt hàng" },
+        { switch: "Chuyển sang checkout hiện có" },
+        { from: 1, to: 2, code: "B8", text: "Tạo đơn qua checkout hiện có" },
+        { from: 2, to: 1, kind: "async", code: "B9", text: "Event `repurchase_completed` cho đo phễu" }
+      ]},
+      { type: "compare", title: "Khác biệt theo nhóm khách", cols: ["Khách mua 1 lần", "Khách mua ≥ 2 lần"], rows: [
+        ["Chu kỳ dự đoán", "Chu kỳ mặc định của nhóm sản phẩm", "Trung vị khoảng cách giữa các lần mua"],
+        ["Thời điểm nhắc", "D-3", "D-2"],
+        ["Giới hạn push", "Giống nhau", "Giống nhau"]
+      ]}
+    ]},
+    { id: "scope", title: "4. Scope", blocks: [
+      { type: "scope", modules: [
+        { name: "Dự đoán chu kỳ", done: "Mỗi cặp khách × sản phẩm có ngày dự kiến hết hàng, cập nhật hằng ngày", items: [
+          ["Job tính chu kỳ hằng ngày", 2, "new", 1], ["Rule loại trừ khách vừa mua hoặc đã tắt nhắc", 2, "new", 1] ]},
+        { name: "Nhắc", done: "Khách đến hạn nhận đúng 1 push", items: [
+          ["Template push và deeplink", 1, "adj", 1], ["Gửi qua notification service", 3, "reuse", 1] ]},
+        { name: "Mua lại 1 chạm", done: "Từ push đến đặt hàng ≤ 3 thao tác", items: [
+          ["Màn giỏ điền sẵn", 1, "new", 1], ["Checkout", 2, "reuse", 1], ["Gợi ý thay thế khi hết hàng", 2, "open", 1] ]},
+        { name: "Đo lường", done: "Dashboard phễu push → mở → đặt hàng cập nhật hằng ngày", items: [
+          ["Event tracking", 1, "adj", 1] ]}
+      ], nonScope: ["Đăng ký giao định kỳ (phase 2)", "Giá hoặc khuyến mãi riêng cho khách định kỳ", "Nhắc qua SMS, email"] }
+    ]},
+    { id: "behavior", title: "5. System Behavior", blocks: [
+      { type: "states", title: "Trạng thái nhắc của một cặp khách × sản phẩm", rows: [
+        ["Chưa đến hạn → Đến hạn", "Hôm nay ≥ ngày dự kiến hết hàng − 3", "Giữ nguyên"],
+        ["Đến hạn → Đã nhắc", "Chưa mua lại trong 7 ngày · chưa tắt nhắc · chưa nhận push nhắc trong 7 ngày", "Giữ Đến hạn, ghi lý do bỏ qua"],
+        ["Đã nhắc → Đã mua lại", "Đặt đơn có sản phẩm đó trong 7 ngày sau push", "Sau 7 ngày chuyển Hết hạn nhắc"],
+        ["Hết hạn nhắc → Chưa đến hạn", "Chu kỳ mới được tính lại", "—"]
+      ]},
+      { type: "process", title: "Job tính chu kỳ hằng ngày", steps: [
+        [2, "Lấy lịch sử mua 180 ngày"], [2, "Tính trung vị khoảng cách giữa các lần mua"],
+        [2, "Khách mua < 2 lần: dùng chu kỳ mặc định của nhóm"], [2, "Ghi ngày dự kiến hết hàng"]
+      ], onError: "Job lỗi: giữ ngày dự kiến cũ, alert on-call, không gửi push dựa trên dữ liệu cũ quá 2 ngày." }
+    ]},
+    { id: "rules", title: "6. Business Rules & AC", blocks: [
+      { type: "rules", groups: [
+        { title: "Nhắc", rows: [
+          ["BR-01", "Tối đa 1 push nhắc mua lại / khách / tuần", "Push thứ hai bị bỏ qua, ghi log"],
+          ["BR-02", "Không nhắc nếu khách đã mua sản phẩm đó trong 7 ngày", "Bỏ qua"],
+          ["BR-03", "Khách mua < 2 lần dùng chu kỳ mặc định của nhóm sản phẩm", "—"] ]},
+        { title: "Mua lại", rows: [
+          ["BR-04", "Giỏ điền sẵn dùng số lượng của lần mua gần nhất, giá hiện tại", "—"],
+          ["BR-05", "Sản phẩm hết hàng: hiện gợi ý, không tự thay thế", "Khách tự chọn"] ]}
+      ]},
+      { type: "ac", items: [
+        { given: "khách có ngày dự kiến hết hàng D, chưa mua lại, chưa tắt nhắc", when: "job chạy vào ngày D-3", then: "khách nhận đúng 1 push có deeplink tới giỏ điền sẵn" },
+        { given: "khách bấm push và sản phẩm đã hết hàng", when: "màn mua lại mở", then: "sản phẩm hiện nhãn “Hết hàng” kèm tối đa 3 gợi ý, không tự thêm vào giỏ" }
+      ]}
+    ]},
+    { id: "risks", title: "7. Risks & Open Decisions", blocks: [
+      { type: "risks", rows: [
+        ["Chu kỳ dự đoán sai, nhắc quá sớm", "Khách thấy phiền và tắt push (chạm guardrail GR1)", "Bắt đầu với nhóm sản phẩm có chu kỳ ổn định; theo dõi opt-out theo tuần", "Data"],
+        ["Push trùng chiến dịch marketing", "Khách nhận nhiều push trong ngày", "Dùng chung frequency cap với CRM (OD-1)", "CRM"],
+        ["Job chậm khi dữ liệu lớn", "Nhắc trễ so với ngày hết hàng", "Tech Lead đánh giá; có thể chạy theo batch", "Tech Lead"]
+      ]},
+      { type: "decisions", rows: [
+        ["OD-1", "Frequency cap dùng chung với marketing hay riêng?", "CRM lead", "10/01", "Chặn BR-01"],
+        ["OD-2", "Có gợi ý sản phẩm thay thế ở phase 1 không?", "PO", "12/01", "Đổi scope module Mua lại"],
+        ["OD-3", "Baseline repeat rate tính theo 60 hay 90 ngày?", "Data", "08/01", "Đổi target G1"]
+      ]}
+    ]}
+  ],
+  refs: ["Báo cáo repeat purchase quý gần nhất (placeholder)", "Dashboard phễu checkout hiện tại (placeholder)"]
+};
+/* ===================== HẾT PHẦN CẦN SỬA ===================== */
+
+const STATUS={new:["new","Làm mới"],adj:["adj","Có sẵn, cần chỉnh"],reuse:["","Dùng lại"],open:["open","Chưa chốt"]};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`(.+?)`/g,"<code>$1</code>").replace(/\[\^(\d+)\]/g,'<sup><a href="#ref-$1">[$1]</a></sup>');
+const col=i=>`var(--a${i})`;
+const actor=i=>`<span class="actor"><span class="dot" style="background:${col(i)}"></span>${esc(DOC.actors[i])}</span>`;
+const plural=(n,w)=>`${n} ${w}${n>1?"s":""}`;
+const table=(head,rows)=>`<div class="tw"><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+const h3=t=>t?`<h3>${esc(t)}</h3>`:"";
+const openCount=()=>DOC.sections.flatMap(s=>s.blocks).filter(b=>b.type==="decisions").reduce((n,b)=>n+b.rows.length,0);
+
+const R={
+ text:b=>`<p class="lead">${b.html}</p>`,
+ value:b=>h3(b.title)+table(["Bên","Hôm nay","Sau khi có tính năng"],b.rows.map(r=>`<tr><td class="id">${md(r[0])}</td><td>${md(r[1])}</td><td>${md(r[2])}</td></tr>`)),
+ outcomes:b=>{const g=b.rows.some(r=>r.guardrail);return h3(b.title)+table(["ID","Outcome","Metric","Baseline","Target","Owner"],b.rows.map(r=>`<tr><td class="id">${esc(r.id)}${r.guardrail?' <span class="pill guard">Guardrail</span>':""}</td><td>${md(r.outcome)}</td><td>${md(r.metric)}</td><td>${md(r.baseline)}</td><td>${md(r.target)}</td><td>${md(r.owner)}</td></tr>`))+(g?"":'<p class="pill open">Thiếu guardrail metric</p>')},
+ sequence:b=>{const n=DOC.actors.length,gc=`grid-template-columns:repeat(${n},1fr)`;
+  const lives=DOC.actors.map((_,i)=>`<div class="life" style="left:${(i+.5)/n*100}%"></div>`).join("");
+  const rows=b.steps.map(s=>{
+   if(s.error)return `<div class="srow" style="${gc}"><div class="err"><b>Nhánh lỗi · Nếu ${md(s.error)}</b><br>→ ${md(s.then)}</div></div>`;
+   if(s.switch)return `<div class="srow" style="${gc}"><div class="sw">⇄ ${md(s.switch)}</div></div>`;
+   if(s.self!=null)return `<div class="srow" style="${gc}"><div class="self" style="--c:${col(s.self)};grid-column:${s.self+1}">${s.code?`<span class="code">${esc(s.code)}</span>`:""}${md(s.text)}</div></div>`;
+   const a=Math.min(s.from,s.to),z=Math.max(s.from,s.to),dir=s.to>s.from?"r":"l";
+   const L=(a+.5)/n*100,W=(z-a)/n*100,Rm=100-(z+.5)/n*100;
+   const lab=dir==="r"?`margin-left:calc(${L}% + 4px)`:`margin-right:calc(${Rm}% + 4px)`;
+   return `<div class="arow" style="--c:${col(s.from)}"><div class="alab ${dir}" style="${lab}">${s.code?`<span class="code">${esc(s.code)}</span>`:""}${md(s.text)}</div><div class="aline ${s.kind||""} ${dir}" style="margin-left:${L}%;width:${W}%"></div></div>`}).join("");
+  return h3(b.title)+`<p class="hint">Cuộn ngang để xem đủ sơ đồ →</p><div class="seq"><div class="seq-in">${lives}<div class="lanes" style="${gc}">${DOC.actors.map((a,i)=>`<div class="lane"><span class="dot" style="background:${col(i)}"></span>${esc(a)}</div>`).join("")}</div>${rows}</div>
+  <div class="legend"><span><i></i>Gửi yêu cầu (màu theo bên gửi)</span><span><i style="border-top-style:dashed"></i>Phản hồi</span><span><i style="border-top-style:dotted"></i>Bất đồng bộ</span><span><i style="border:1.5px dashed var(--bad);height:10px;border-radius:3px"></i>Nhánh lỗi</span></div></div>`},
+ compare:b=>h3(b.title)+table(["Bước",...b.cols.map(esc)],b.rows.map(r=>`<tr><td class="id">${md(r[0])}</td>${r.slice(1).map(c=>`<td class="${/^giống nhau$/i.test(c)?"muted":""}">${md(c)}</td>`).join("")}</tr>`)),
+ scope:b=>{const cnt={};b.modules.forEach(m=>m.items.forEach(it=>cnt[it[2]]=(cnt[it[2]]||0)+1));
+  const sum=`<div class="summary">${Object.keys(STATUS).filter(k=>cnt[k]).map(k=>`<span class="pill ${STATUS[k][0]}">${STATUS[k][1]} · ${cnt[k]}</span>`).join("")}</div>`;
+  const rows=b.modules.flatMap((m,i)=>m.items.map((it,j)=>`<tr>${j===0?`<td rowspan="${m.items.length}" class="mod"><span class="num">${i+1}</span>${esc(m.name)}<small>Xong khi: ${md(m.done)}</small></td>`:""}<td>${md(it[0])}</td><td>${actor(it[1])}</td><td><span class="pill ${STATUS[it[2]][0]}">${STATUS[it[2]][1]}</span></td><td>${esc(it[3])}</td></tr>`));
+  return h3(b.title||"In scope")+sum+table(["Module","Việc","Bên làm","Hiện trạng","Phase"],rows)+(b.nonScope?`<h3>Out of scope</h3><ul class="plain">${b.nonScope.map(x=>`<li>${md(x)}</li>`).join("")}</ul>`:"")},
+ states:b=>h3(b.title)+table(["Chuyển trạng thái","Điều kiện phải đạt","Không đạt thì"],b.rows.map(r=>`<tr><td class="id">${md(r[0])}</td><td>${md(r[1])}</td><td>${md(r[2])}</td></tr>`)),
+ process:b=>h3(b.title)+`<div class="proc">${b.steps.map((s,i)=>`<div class="card" style="--c:${col(s[0])}"><div class="who"><span class="num">${i+1}</span>${esc(DOC.actors[s[0]])}</div>${md(s[1])}</div>`).join("")}</div>`+(b.onError?`<p class="onerr"><b>Khi lỗi:</b> ${md(b.onError)}</p>`:""),
+ rules:b=>b.groups.map(g=>h3(g.title)+table(["ID","Rule","Kết quả"],g.rows.map(r=>`<tr><td class="id">${esc(r[0])}</td><td>${md(r[1])}</td><td>${md(r[2])}</td></tr>`))).join(""),
+ ac:b=>h3(b.title||"Acceptance criteria")+b.items.map((a,i)=>`<div class="ac"><div><b>AC-${i+1}</b></div><div><b>Given</b>${md(a.given)}</div><div><b>When</b>${md(a.when)}</div><div><b>Then</b>${md(a.then)}</div></div>`).join(""),
+ risks:b=>h3(b.title||"Risks")+table(["Risk","Impact","Mitigation","Owner"],b.rows.map(r=>`<tr><td>${md(r[0])}</td><td>${md(r[1])}</td><td>${md(r[2])}</td><td>${md(r[3])}</td></tr>`)),
+ decisions:b=>`<div id="open-decisions"></div>`+h3(b.title||"Open decisions")+table(["ID","Câu hỏi","Owner","Hạn chốt","Ảnh hưởng nếu trễ"],b.rows.map(r=>`<tr><td class="id">${esc(r[0])}</td><td>${md(r[1])}</td><td>${md(r[2])}</td><td>${md(r[3])}</td><td>${md(r[4])}</td></tr>`))
+};
+
+function render(){
+ const oc=openCount();
+ document.title=DOC.title;
+ document.getElementById("top").innerHTML=`
+  <button class="theme" id="theme">Light / dark</button>
+  <div class="chips"><span class="chip k">${esc(DOC.eyebrow)}</span><span class="chip">${esc(DOC.version)}</span>${oc?`<span class="chip">${plural(oc,"open decision")}</span>`:""}</div>
+  <h1>${esc(DOC.title)}</h1><p class="subtitle">${md(DOC.subtitle)}</p>
+  <div class="scope">${DOC.scope.map(s=>`<span class="${s.out?"out":""}"><b>${esc(s.tag)}</b>${md(s.text)}</span>`).join("")}</div>
+  <dl class="bluf"><dt>TL;DR</dt><dd>${md(DOC.bluf.tldr)}</dd><dt>Phase 1 gồm</dt><dd>${md(DOC.bluf.phase1)}</dd>
+   <dt>Cần chốt</dt><dd>${oc?`${plural(oc,"open decision")}, xem <a href="#open-decisions">bảng Open decisions</a>`:"Không còn"}</dd><dt>Ask</dt><dd>${md(DOC.bluf.ask)}</dd></dl>
+  ${DOC.meta?`<div class="meta">${DOC.meta.map(m=>`<div><small>${esc(m[0])}</small>${md(m[1])}</div>`).join("")}</div>`:""}
+  ${DOC.changelog?`<details class="box"><summary>Changelog</summary><ul class="plain">${DOC.changelog.map(c=>`<li>${md(c)}</li>`).join("")}</ul></details>`:""}`;
+ const secs=[...DOC.sections];
+ if(DOC.refs?.length)secs.push({id:"refs",title:`${secs.length+1}. References`,blocks:[{type:"refs"}]});
+ document.getElementById("toc").innerHTML=`<div class="h">Contents</div>${secs.map(s=>`<a href="#${s.id}">${esc(s.title)}</a>`).join("")}<button id="xall">Mở tất cả chi tiết</button>`;
+ document.getElementById("main").innerHTML=secs.map(s=>`<section id="${s.id}"><h2>${esc(s.title)}</h2>${s.blocks.map(b=>b.type==="refs"?`<ol class="refs">${DOC.refs.map((r,i)=>`<li id="ref-${i+1}">${md(r)}</li>`).join("")}</ol>`:(R[b.type]?R[b.type](b):`<p class="pill open">Component không tồn tại: ${esc(b.type)}</p>`)).join("")}</section>`).join("");
+ const links=[...document.querySelectorAll("#toc a")];
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));const on=links.find(a=>a.classList.contains("on"));on?.scrollIntoView({block:"nearest",inline:"nearest"})}}),{rootMargin:"-20% 0px -70% 0px"});
+ document.querySelectorAll("main>section").forEach(s=>io.observe(s));
+ document.getElementById("xall").onclick=()=>{const d=[...document.querySelectorAll("details")],open=!d.every(x=>x.open);d.forEach(x=>x.open=open)};
+ const root=document.documentElement,saved=localStorage.getItem("prd-theme");
+ if(saved)root.dataset.theme=saved;else if(matchMedia("(prefers-color-scheme: dark)").matches)root.dataset.theme="dark";
+ document.getElementById("theme").onclick=()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";localStorage.setItem("prd-theme",root.dataset.theme)};
+}
+render();
+</script>
+</body>
+</html>

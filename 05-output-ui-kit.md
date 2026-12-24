@@ -2,7 +2,9 @@
 
 Rút từ một PRD mẫu đạt chuẩn. Chỉ giữ pattern trình bày, đã bỏ toàn bộ nội dung gốc. Dùng chung với Output contract trong README.
 
-**Prompt mang theo:** *"Trình bày output thành 1 file HTML theo 05-output-ui-kit.md, dùng bản rút gọn cho bài test."*
+**Template dựng sẵn:** `templates/prd-template.html`. Mọi component ở mục 2 đã có sẵn. Chỉ cần sửa object `DOC` trong file: layout, TOC, sequence diagram, đếm open decisions và light/dark tự chạy. Section nào không dùng thì xoá.
+
+**Prompt mang theo:** *"Đọc template ở https://raw.githubusercontent.com/buubuu203/ts-ai-test-skills/main/templates/prd-template.html. Giữ nguyên HTML và CSS, chỉ thay object DOC bằng nội dung bài này. Dùng bản rút gọn ở mục 4 của 05-output-ui-kit.md."*
 
 ## 1. Khung trang (mọi loại output)
 

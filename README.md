@@ -58,7 +58,7 @@ AI mặc định ra báo cáo dài, các mục nặng như nhau, kết luận n�
 8. **Wording chuẩn product:** viết tiếng Việt kèm thuật ngữ PM bằng English (acceptance rate, approval rate, drop-off, root cause, guardrail, next step). Không dùng ẩn dụ hay từ dịch máy ("lực", "cú hích"), không dùng từ lóng ("rớt", "lỡ"). Định nghĩa metric một lần rồi dùng nhất quán.
 9. **Tự kiểm suy luận:** có kết luận nào dựa vào so sánh mà thiếu baseline không? Ví dụ: "nhóm A vẫn 88% nên loại ma sát" là sai nếu không biết nhóm A trước đây là bao nhiêu.
 
-Output dạng HTML (PRD, chẩn đoán, đề xuất) dùng thêm component trong `05-output-ui-kit.md`. Ví dụ đạt chuẩn: `examples/chan-doan-giai-ngan.html`.
+Output dạng HTML (PRD, chẩn đoán, đề xuất) dùng thêm component trong `05-output-ui-kit.md`. PRD thì dùng luôn `templates/prd-template.html`: chỉ sửa object `DOC`. Ví dụ đạt chuẩn: `examples/chan-doan-giai-ngan.html`.
 
 ## 6 nguyên tắc neo mọi bước (đây là cái người chấm thực sự nhìn)
 1. **Vấn đề trước giải pháp.** Những phút đầu để đào "vì sao", không để "làm gì". Coi đề bài là triệu chứng, không phải vấn đề.
