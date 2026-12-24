@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chẩn đoán: giảm tỉ lệ nhận giải ngân sau duyệt</title>
+<style>
+.viz-root{color-scheme:light;--bg:#f7f6f2;--surface-1:#fff;--line:#e4e1d9;--track:#ecebe6;--text-primary:#191919;--text-secondary:#666;--series-1:#257de0;--accent:#b4352f}
+@media (prefers-color-scheme:dark){.viz-root{color-scheme:dark;--bg:#141414;--surface-1:#1e1e1e;--line:#333;--track:#2b2b2b;--text-primary:#efefef;--text-secondary:#9c9c9c;--series-1:#338ced;--accent:#ff8a80}}
+*{box-sizing:border-box}
+body{margin:0}
+.viz-root{background:var(--bg);color:var(--text-primary);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+.wrap{max-width:880px;margin:0 auto;padding:32px 20px 56px}
+.eyebrow{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-secondary);margin:0 0 8px}
+h1{font-size:26px;line-height:1.25;margin:0 0 18px;font-weight:650;text-wrap:balance}
+h2{font-size:17px;margin:34px 0 4px}
+.sub{color:var(--text-secondary);font-size:13.5px;margin:0 0 14px}
+.num{font-variant-numeric:tabular-nums}
+.bluf{background:var(--surface-1);border:1px solid var(--line);border-left:4px solid var(--series-1);border-radius:10px;padding:16px 18px}
+.bluf dl{margin:0;display:grid;grid-template-columns:112px 1fr;gap:10px 14px}
+.bluf dt{font-weight:650}.bluf dd{margin:0}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.kpi{background:var(--surface-1);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi .l{font-size:13px;color:var(--text-secondary)}
+.kpi .v{font-size:28px;font-weight:650;margin:2px 0}
+.kpi .t{font-size:13px;color:var(--text-secondary)}
+.down{color:var(--accent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.panel{background:var(--surface-1);border:1px solid var(--line);border-radius:10px;padding:16px}
+.panel h3{font-size:14px;margin:0 0 2px}.panel .sub{margin-bottom:12px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-size:12px;fill:var(--text-primary)}.chart .dim{fill:var(--text-secondary)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--text-secondary);margin-top:8px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.read{font-size:13.5px;margin:10px 0 0}
+.hyp{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface-1);margin-top:12px}
+.row{display:grid;grid-template-columns:36px 1.15fr 1.4fr 1.2fr 86px;gap:12px;padding:12px 14px;border-top:1px solid var(--line);font-size:14px}
+.row:first-child{border-top:0}
+.row.head{font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.04em;padding:9px 14px}
+.row b{font-weight:650}
+.lvl{font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;justify-self:start;align-self:start;border:1px solid var(--line)}
+.lvl.hi{background:var(--series-1);color:#fff;border-color:transparent}
+.out{color:var(--text-secondary)}
+.k{display:none}
+ol.steps{margin:12px 0 0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface-1);border:1px solid var(--line);border-radius:10px;padding:13px 16px 13px 52px;margin-top:10px;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--series-1);color:#fff;font-weight:650;font-size:13px;display:grid;place-items:center}
+ol.steps .if{display:block;font-size:13.5px;color:var(--text-secondary);margin-top:4px}
+.guard{margin-top:14px;border:1px dashed var(--accent);border-radius:10px;padding:12px 16px;font-size:14px}
+details{margin-top:28px;font-size:13.5px}
+summary{cursor:pointer;color:var(--text-secondary)}
+table{border-collapse:collapse;width:100%;margin-top:10px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--text-secondary)}
+#tip{position:fixed;pointer-events:none;background:var(--text-primary);color:var(--surface-1);font-size:12.5px;padding:6px 9px;border-radius:6px;opacity:0;transition:opacity .12s;max-width:240px;z-index:9}
+@media (max-width:720px){
+ .two{grid-template-columns:1fr}
+ .row.head{display:none}
+ .row{grid-template-columns:1fr;gap:4px}
+ .row .k{display:inline;color:var(--text-secondary);font-size:12px;margin-right:4px}
+ .row>.id{display:none}
+}
+@media (max-width:520px){.kpis{grid-template-columns:1fr}.bluf dl{grid-template-columns:1fr;gap:2px}.bluf dd{margin-bottom:8px}h1{font-size:22px}}
+</style></head>
+<body><div class="viz-root"><div class="wrap">
+
+<p class="eyebrow">Chẩn đoán nguyên nhân · chưa đề xuất giải pháp</p>
+<h1>Khách rớt sau khi đã được duyệt, do hai lực. Lực lớn hơn hiện chưa đo được.</h1>
+
+<div class="bluf">
+<dl>
+<dt>Kết luận</dt><dd>Tỉ lệ nhận giải ngân giảm <b class="num">17,6 điểm %</b> trong 3 tháng (83,5% → 65,9%), trong khi đầu phễu và tỉ lệ duyệt gần như đứng yên. Vấn đề nằm <b>sau bước duyệt</b>.</dd>
+<dt>Lực 1</dt><dd>Ngày càng nhiều khách được duyệt thấp hơn nhiều so với số xin (nhóm &lt; 60% số xin tăng 11% → 25%). Nhóm này chỉ nhận 34%. Lực này giải thích <b class="num">22–43%</b> mức giảm.</dd>
+<dt>Lực 2</dt><dd><b class="num">57–78%</b> còn lại chưa giải thích được: tỉ lệ nhận <i>trong từng nhóm</i> nhiều khả năng cũng giảm, tức có một nguyên nhân tác động lên mọi khách.</dd>
+<dt>Làm ngay</dt><dd>Lấy tỉ lệ nhận từng nhóm của T-3 và T-2. Chỉ cần 1 query là tách được hai lực, trước khi bàn giải pháp.</dd>
+</dl>
+</div>
+
+<div class="kpis">
+<div class="kpi"><div class="l">Tỉ lệ nhận / đã duyệt</div><div class="v num down">65,9%</div><div class="t num">83,5% → 75,0% → 65,9%</div></div>
+<div class="kpi"><div class="l">Khách lỡ mỗi tháng</div><div class="v num down">~1.625</div><div class="t">nếu giữ tỉ lệ nhận của T-3</div></div>
+<div class="kpi"><div class="l">Tỉ lệ duyệt / hoàn tất</div><div class="v num">72,3%</div><div class="t num">73,4% ở T-3 · không phải nguyên nhân</div></div>
+</div>
+
+<h2>Hai lực kéo tỉ lệ nhận xuống</h2>
+<p class="sub">Tháng 12. Lát cắt theo nhóm chỉ có cho tháng này.</p>
+<div class="two">
+ <div class="panel">
+  <h3>Duyệt càng thấp so với số xin, khách càng bỏ</h3>
+  <p class="sub">Tỉ lệ bấm nhận theo mức duyệt / số xin</p>
+  <div class="chart" id="c_seg"></div>
+ </div>
+ <div class="panel">
+  <h3>Lực 1 chỉ giải thích được dưới một nửa</h3>
+  <p class="sub">Tách 17,6 điểm % giảm thành các phần</p>
+  <div class="chart" id="c_dec"></div>
+  <div class="legend">
+   <span><i class="sw" style="background:var(--series-1)"></i>Chắc chắn do lực 1</span>
+   <span><i class="sw" style="background:var(--series-1);opacity:.4"></i>Có thể do lực 1</span>
+   <span><i class="sw" style="background:var(--track);outline:1px solid var(--line)"></i>Chưa giải thích</span>
+  </div>
+  <p class="read">Đưa tỉ trọng nhóm &lt; 60% về mức T-3 thì tỉ lệ nhận chỉ hồi về 69,1–72,9%, vẫn xa mức 83,5%.</p>
+ </div>
+</div>
+
+<h2>Giả thuyết, xếp theo khả năng</h2>
+<p class="sub">“Duyệt thấp hơn số xin” mới là cơ chế. Câu hỏi gốc là vì sao nhóm này phình ra, và cái gì kéo phần còn lại.</p>
+<div class="hyp">
+ <div class="row head"><span></span><span>Giả thuyết</span><span>Bằng chứng hiện có</span><span>Kiểm bằng</span><span>Khả năng</span></div>
+ <div class="row"><span class="id">H1</span><span><b>Hạn mức bị siết có chủ đích</b> (giải thích lực 1)</span><span><span class="k">Bằng chứng:</span>Số hồ sơ được duyệt giữ nguyên nhưng số tiền duyệt bị cắt, đúng kiểu “vẫn duyệt nhưng hạ hạn mức”.</span><span><span class="k">Kiểm:</span>Log thay đổi chính sách, phân phối hạn mức theo band điểm</span><span class="lvl hi">Cao</span></div>
+ <div class="row"><span class="id">H4</span><span><b>Ma sát hoặc độ trễ sau duyệt</b> (ứng viên cho lực 2)</span><span><span class="k">Bằng chứng:</span>Hơn nửa mức giảm nằm trong từng nhóm, nên khả năng cao có nguyên nhân tác động lên mọi khách.</span><span><span class="k">Kiểm:</span>Funnel sự kiện sau duyệt, thời gian duyệt → bấm, log release</span><span class="lvl hi">Cao</span></div>
+ <div class="row"><span class="id">H2</span><span><b>Khách xin nhiều hơn trước</b> (ứng viên khác cho lực 1)</span><span><span class="k">Bằng chứng:</span>Biểu hiện giống hệt H1 nên chưa phân biệt được.</span><span><span class="k">Kiểm:</span>Số tiền xin theo tháng, mặc định thanh trượt, quảng cáo “tối đa X triệu”</span><span class="lvl">Trung bình</span></div>
+ <div class="row out"><span class="id">H3·H5</span><span><b>Giá ở offer cuối · cơ cấu kênh đổi</b></span><span><span class="k">Bằng chứng:</span>Chưa có tín hiệu nào. Lượng hồ sơ không tăng đột biến.</span><span><span class="k">Kiểm:</span>Bảng giá 3 tháng, tách theo kênh/nguồn</span><span class="lvl">Thấp</span></div>
+ <div class="row out"><span class="id">—</span><span><b>Đã loại:</b> đầu phễu, tỉ lệ duyệt</span><span>Số hồ sơ hoàn tất +3%, số được duyệt +1,6%, tỉ lệ duyệt ổn định quanh 72–73%.</span><span></span><span></span></div>
+</div>
+
+<h2>Lấy data theo thứ tự này</h2>
+<p class="sub">Mỗi bước loại bớt giả thuyết. Rẻ nhất làm trước.</p>
+<ol class="steps">
+ <li><b>Tỉ lệ nhận từng nhóm ở T-3 và T-2</b><span class="if">Nếu trong từng nhóm vẫn ổn định → chỉ còn lực 1, tập trung vào H1/H2. Nếu đều giảm → lực 2 có thật, kiểm H4 ngay.</span></li>
+ <li><b>Số tiền xin vs số tiền duyệt theo tháng, kèm log chính sách</b><span class="if">Hạn mức giảm đúng mốc đổi chính sách → H1, phải bàn với Risk vì đây là kiểm soát, không phải lỗi. Số xin tăng → H2, xử lý ở khâu kỳ vọng (marketing, thanh trượt).</span></li>
+ <li><b>Funnel sự kiện sau duyệt và thời gian duyệt → bấm</b><span class="if">Có bước rơi mới hoặc thời gian tăng trùng một release → H4, xác định đúng bước gây ma sát.</span></li>
+</ol>
+<div class="guard"><b>Guardrail:</b> không nới hạn mức để kéo tỉ lệ nhận lên khi chưa có NPL theo từng nhóm và chưa có ý kiến Risk. Thắng chỉ số nhận giải ngân mà làm xấu danh mục thì không phải là thắng.</div>
+
+<details><summary>Số liệu gốc và giả định</summary>
+<table>
+<tr><th>Tháng</th><th>Hoàn tất</th><th>Được duyệt</th><th>Bấm nhận</th><th>Nhận / duyệt</th><th>% duyệt &lt; 60% số xin</th></tr>
+<tr><td>T-3 (10)</td><td>12.400</td><td>9.100</td><td>7.600</td><td>83,5%</td><td>11%</td></tr>
+<tr><td>T-2 (11)</td><td>13.000</td><td>9.400</td><td>7.050</td><td>75,0%</td><td>19%</td></tr>
+<tr><td>T-1 (12)</td><td>12.800</td><td>9.250</td><td>6.100</td><td>65,9%</td><td>25%</td></tr>
+</table>
+<table>
+<tr><th>Nhóm (tháng 12)</th><th>% khách</th><th>Tỉ lệ bấm nhận</th></tr>
+<tr><td>Duyệt ≥ 90% số xin</td><td>41%</td><td>88%</td></tr>
+<tr><td>Duyệt 60–90% số xin</td><td>34%</td><td>61%</td></tr>
+<tr><td>Duyệt &lt; 60% số xin</td><td>25%</td><td>34%</td></tr>
+</table>
+<p class="sub" style="margin-top:10px">Cách tách hai lực: giữ tỉ lệ nhận từng nhóm của tháng 12, đưa tỉ trọng nhóm &lt; 60% về 11%. 14 điểm % rời nhóm được giả định chuyển hết sang nhóm 60–90% (cận dưới, +3,8 điểm) hoặc ≥ 90% (cận trên, +7,6 điểm). Chỉ có lát cắt theo nhóm cho tháng 12 nên đây là ước lượng, không phải kết luận.</p>
+</details>
+
+</div><div id="tip" role="tooltip"></div></div>
+<script>
+const NS='http://www.w3.org/2000/svg',tip=document.getElementById('tip');
+function el(p,t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e}
+function hover(node,html){node.style.cursor='default';
+ node.addEventListener('mousemove',e=>{tip.innerHTML=html;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+12,innerWidth-250)+'px';tip.style.top=(e.clientY+12)+'px'});
+ node.addEventListener('mouseleave',()=>tip.style.opacity=0)}
+function seg(){const box=document.getElementById('c_seg');box.replaceChildren();
+ const W=Math.max(260,box.clientWidth),rowH=54,H=rowH*3,svg=el(box,'svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Tỉ lệ bấm nhận: duyệt ≥90% số xin 88%, 60–90% là 61%, dưới 60% là 34%'});
+ const D=[['Duyệt ≥ 90% số xin',41,88],['Duyệt 60–90% số xin',34,61],['Duyệt < 60% số xin',25,34]];
+ const lab=44,bw=W-lab;
+ D.forEach(([n,sh,r],i)=>{const y=i*rowH;
+  el(svg,'text',{x:0,y:y+13},n);el(svg,'text',{x:W,y:y+13,'text-anchor':'end',class:'dim'},sh+'% khách');
+  el(svg,'rect',{x:0,y:y+20,width:bw,height:20,rx:4,fill:'var(--track)'});
+  const b=el(svg,'rect',{x:0,y:y+20,width:bw*r/100,height:20,rx:4,fill:'var(--series-1)'});
+  el(svg,'text',{x:bw*r/100+6,y:y+35,'font-weight':650},r+'%');
+  const hit=el(svg,'rect',{x:0,y:y,width:W,height:rowH-4,fill:'transparent'});
+  hover(hit,`<b>${n}</b><br>${sh}% khách được duyệt · ${r}% bấm nhận`)})}
+function dec(){const box=document.getElementById('c_dec');box.replaceChildren();
+ const W=Math.max(260,box.clientWidth),H=74,svg=el(box,'svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'17,6 điểm % giảm: 3,8 điểm chắc chắn do lực 1, thêm tới 3,8 điểm có thể do lực 1, 10 điểm chưa giải thích'});
+ const tot=17.6,P=[[3.8,'var(--series-1)',1,'Chắc chắn do lực 1','3,8 điểm % (22%)'],[3.8,'var(--series-1)',.4,'Có thể do lực 1','thêm tới 3,8 điểm % (lên 43%)'],[10,'var(--track)',1,'Chưa giải thích (lực 2)','10,0–13,8 điểm % (57–78%)']];
+ let x=0;const y=18,h=30;
+ P.forEach(([v,c,o,n,d],i)=>{const w=W*v/tot-(i<2?2:0);
+  const r=el(svg,'rect',{x,y,width:w,height:h,rx:4,fill:c,'fill-opacity':o});
+  if(i==2)r.setAttribute('stroke','var(--line)');
+  hover(r,`<b>${n}</b><br>${d}`);x+=w+2});
+ el(svg,'text',{x:0,y:12,class:'dim'},'0');el(svg,'text',{x:W,y:12,'text-anchor':'end',class:'dim'},'−17,6 điểm %');
+ el(svg,'text',{x:0,y:H-4,'font-weight':650},'22–43% do lực 1');
+ el(svg,'text',{x:W,y:H-4,'text-anchor':'end','font-weight':650},'57–78% chưa rõ')}
+function draw(){seg();dec()}draw();addEventListener('resize',draw);
+</script>
+</body></html>

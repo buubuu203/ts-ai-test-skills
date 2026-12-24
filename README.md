@@ -44,6 +44,20 @@ Vòng lặp trên là bộ khung tư duy. Khi 1 bước cần output chuyên sâ
 Prompt mẫu dùng 2 repo cùng lúc:
 > "Đọc khung giải quyết ở https://raw.githubusercontent.com/buubuu203/ts-ai-test-skills/main/02-solution.md và chuẩn viết spec ở https://raw.githubusercontent.com/buubuu203/product-domain/main/skills/write-spec/SKILL.md — rồi áp vào bài: [đề]."
 
+## Output contract — bắt AI trình bày theo khuôn này
+AI mặc định ra báo cáo dài, các mục nặng như nhau, kết luận nằm cuối. Người chấm sẽ không đọc hết. Thêm câu này vào prompt: *"Trình bày theo Output contract trong README"*.
+
+1. **Tiêu đề là câu kết luận**, không phải câu hỏi.
+2. **Khối BLUF ngay dưới tiêu đề**, 3–4 dòng: Kết luận · Bằng chứng chính (có số) · Làm ngay.
+3. **Tối đa 2 chart.** Mỗi chart trả lời 1 câu, tiêu đề chart là kết luận của chính nó.
+4. **Giả thuyết phải xếp hạng**, mỗi cái 1 dòng: bằng chứng · kiểm bằng gì · khả năng. Gộp các giả thuyết yếu, không cho mỗi cái 1 card.
+5. **Bước tiếp theo** sắp từ rẻ đến đắt, mỗi bước có luật rẽ nhánh: "nếu A → …, nếu B → …".
+6. **1 dòng guardrail.** Ví dụ ở lending: không đánh đổi NPL.
+7. **Số liệu gốc và giả định** để trong phần thu gọn ở cuối.
+8. **Tự kiểm suy luận:** có kết luận nào dựa vào so sánh mà thiếu baseline không? Ví dụ: "nhóm A vẫn 88% nên loại ma sát" là sai nếu không biết nhóm A trước đây là bao nhiêu.
+
+Ví dụ đạt chuẩn: `examples/chan-doan-giai-ngan.html`.
+
 ## 6 nguyên tắc neo mọi bước (đây là cái người chấm thực sự nhìn)
 1. **Vấn đề trước giải pháp.** Những phút đầu để đào "vì sao", không để "làm gì". Coi đề bài là triệu chứng, không phải vấn đề.
 2. **Sở hữu quyết định, không giao cho AI.** Bạn nói outcome + ràng buộc, bắt AI sinh options, rồi BẠN chọn + nêu trade-off. Hỏi AI "nên làm gì?" rồi nhận nguyên văn = mất điểm nặng nhất.
