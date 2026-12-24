@@ -10,7 +10,7 @@ Sau khi Claude đọc file này, các lệnh chỉ cần gõ ngắn: **Bước 1
 | Phút | Bạn gõ | Bạn nói với người chấm |
 |---|---|---|
 | 0–2 | `Đọc https://raw.githubusercontent.com/buubuu203/ts-ai-test-skills/main/START.md` | "Em nạp trước khung làm việc của em để AI đi đúng quy trình, phần quyết định em giữ." |
-| 2–4 | Dán đề. Thêm: `Chưa giải. Liệt kê những gì đề chưa nói rõ mà ảnh hưởng tới quyết định.` | Đọc to 1–2 câu hỏi làm rõ quan trọng nhất. Hỏi người chấm nếu được. Chốt: "Em hiểu Product Goal ở đây là …" |
+| 2–4 | Dán đề (tin nhắn riêng, sau khi Claude báo đã đọc). Claude sẽ tóm đề và liệt kê điểm chưa rõ, chưa phân tích. | Đọc to 1–2 câu hỏi làm rõ quan trọng nhất. Hỏi người chấm nếu được. Chốt: "Em hiểu Product Goal ở đây là …" |
 | 4–11 | `Bước 1. Em nghi vấn đề thật là [X], không phải [metric trong đề], vì [lý do].` | **Keep / cut / fix:** "Em giữ H1 vì có bằng chứng … · Em hạ H3 vì thiếu baseline · Em sửa: đây là cơ chế, chưa phải nguyên nhân." |
 | 11–16 | `Bước 2` → đọc bảng → `Em chọn [A + B] vì [lý do]. Chấp nhận trade-off [Y]. Option [C] mở lại khi [gate].` | Nói quyết định **trước khi** gõ. Đây là khoảnh khắc quan trọng nhất: bạn quyết, không phải AI. |
 | 16–20 | `Bước 3. Guardrail em muốn giữ là [Z].` | "Leading để biết sớm, lagging để biết thật, guardrail để không thắng số này mà thua số khác." |
