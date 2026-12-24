@@ -8,10 +8,24 @@ Bộ công cụ cá nhân để giải một vấn đề product cùng AI: từ 
 
 ## Vòng lặp
 ```
-ROOT CAUSE  →  SOLUTION  →  IMPLEMENTATION & MEASUREMENT  →  MONITOR & ITERATE
+CLARIFY  →  ROOT CAUSE  →  SOLUTION  →  IMPLEMENTATION & MEASUREMENT  →  MONITOR & ITERATE  →  DEFEND
 
 AI giải trọn  →  PO kiểm số, phản biện, chốt  →  trang HTML  →  brief để present
 ```
+
+Clarify: viết lại đề thành 1 câu hỏi quyết định, kèm goal, ràng buộc và giả định. Defend: kiểm số, nêu điểm yếu nhất, chuẩn bị phản biện, trình bày.
+
+Mỗi loại đề dồn sức vào một bước khác nhau:
+
+| Loại đề | Bước nặng nhất |
+|---|---|
+| Metric xấu đi | Root cause: tách phần do mix và phần do tỉ lệ, tìm thay đổi trùng thời điểm |
+| Stakeholder đề xuất một giải pháp | Clarify + Solution: hỏi outcome đằng sau, so với ít nhất 1 cách khác |
+| Feature mới, viết spec | Solution + Measurement: scope/non-scope, AC Given-When-Then |
+| Ưu tiên nhiều việc | Solution: value, risk, cost of delay, khả năng đảo ngược |
+| Model hoặc tính năng AI | Root cause + Measurement: dữ liệu lệch mẫu, eval offline và online |
+| Data thô, tự tìm insight | Clarify + Root cause: chốt câu hỏi trước khi đào số, kiểm số trước khi kết luận |
+| Chiến lược, mở thị trường | Clarify + Solution: chọn hướng kèm tiêu chí dừng |
 
 ## Các file
 | File | Nội dung |
