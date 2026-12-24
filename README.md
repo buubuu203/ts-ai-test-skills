@@ -26,6 +26,7 @@ Fetch bị chặn? Mỗi file có bản thuộc lòng rút gọn ở cuối.
 | `02-solution.md` | Làm gì, vì sao chọn cái đó? | PO sở hữu What/Why, dev sở hữu How; trace về Product Goal |
 | `03-implementation-measurement.md` | Triển khai sao, đo thành công bằng gì? | Outcome > output; AC đo được; guardrail metric |
 | `04-monitor-iterate.md` | Sau launch thì sao, khi nào đổi hướng? | Empiricism: inspect → adapt; quyết định không bất biến |
+| `05-output-ui-kit.md` | Trình bày output HTML thế nào cho chuẩn? | Component theo loại nội dung, BLUF, open decisions gom 1 chỗ |
 
 ## Tích hợp bộ skill sẵn có của bạn (repo `product-domain`)
 Vòng lặp trên là bộ khung tư duy. Khi 1 bước cần output chuyên sâu, **rút skill sẵn có của bạn ra làm công cụ** — trỏ Claude vào raw link:
@@ -57,7 +58,7 @@ AI mặc định ra báo cáo dài, các mục nặng như nhau, kết luận n�
 8. **Wording chuẩn product:** viết tiếng Việt kèm thuật ngữ PM bằng English (acceptance rate, approval rate, drop-off, root cause, guardrail, next step). Không dùng ẩn dụ hay từ dịch máy ("lực", "cú hích"), không dùng từ lóng ("rớt", "lỡ"). Định nghĩa metric một lần rồi dùng nhất quán.
 9. **Tự kiểm suy luận:** có kết luận nào dựa vào so sánh mà thiếu baseline không? Ví dụ: "nhóm A vẫn 88% nên loại ma sát" là sai nếu không biết nhóm A trước đây là bao nhiêu.
 
-Ví dụ đạt chuẩn: `examples/chan-doan-giai-ngan.html`.
+Output dạng HTML (PRD, chẩn đoán, đề xuất) dùng thêm component trong `05-output-ui-kit.md`. Ví dụ đạt chuẩn: `examples/chan-doan-giai-ngan.html`.
 
 ## 6 nguyên tắc neo mọi bước (đây là cái người chấm thực sự nhìn)
 1. **Vấn đề trước giải pháp.** Những phút đầu để đào "vì sao", không để "làm gì". Coi đề bài là triệu chứng, không phải vấn đề.
