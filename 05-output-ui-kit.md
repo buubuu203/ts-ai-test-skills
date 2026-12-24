@@ -74,7 +74,26 @@ Mỗi dòng là một lỗi đã gặp ở output thật.
 | Một màu đỏ dùng cho 3 nghĩa (số xấu, guardrail, "chờ") | Người đọc không biết đỏ nghĩa là gì | Mỗi màu 1 nghĩa. Đỏ chỉ cho cảnh báo |
 | Văn ngôi thứ nhất ("em chọn", "em chưa dám") trong tài liệu | Giống bài nói, không giống deliverable | Tài liệu viết trung tính ("Đề xuất: A + B"). Ngôi thứ nhất để dành cho lúc trình bày miệng |
 
-**Ngân sách độ dài:** tối đa 6 section, khoảng 3.500px ở desktop. Vượt thì gộp hoặc đưa vào phần thu gọn.
+| Tiêu đề trang nhồi cả kết luận, nguyên nhân và giải pháp (30+ từ) | H1 chiếm 3 dòng, người đọc không nhớ nổi ý chính | Tiêu đề chỉ chứa 1 kết luận. Giải pháp để ở BLUF |
+| Tên option là cả một câu mô tả kèm điều kiện, tỉ lệ, cơ chế | Cột đầu bảng cao gấp 3 các cột khác | Tên option là cụm danh từ ngắn. Chi tiết đưa sang cột trade-off hoặc rollout |
+| Từ tự chế hoặc cụm dịch máy ("đánh vào H1", "bù được target", "headroom", "Risk-gated", "nhả ra") | Người đọc phải dừng lại đoán nghĩa; trông như AI viết | Viết như đang nói với stakeholder: "xử lý H1", "đạt 7–14% target", "hạn mức còn trống" |
+| Thuật ngữ kỹ thuật không định nghĩa (utilization, draw rate, seasoning, z-score) | Stakeholder ngoài Data/Risk không theo kịp | Dùng từ thường. Cần thuật ngữ thì định nghĩa 1 lần ở chỗ xuất hiện đầu tiên |
+| Một câu chứa 3–4 mệnh đề nối bằng dấu phẩy, ngoặc, chấm phẩy | Phải đọc lại 2 lần | Mỗi câu 1 ý. Tách câu thay vì thêm ngoặc |
+
+**Ngân sách độ dài:**
+- Trang: tối đa 6 section, khoảng 3.500px ở desktop. Vượt thì gộp hoặc đưa vào phần thu gọn.
+- Tiêu đề trang: tối đa 15 từ. Subtitle: 1 câu.
+- Tiêu đề chart, bảng, callout: tối đa 8 từ.
+- Tên option, tên bước, tên giả thuyết: tối đa 10 từ.
+- Mỗi dòng BLUF: tối đa 2 dòng hiển thị. Mỗi ô bảng: tối đa 25 từ.
+
+Ví dụ:
+
+| Trước | Sau |
+|---|---|
+| Chưa tăng hạn mức tự động 50%: khách chưa rút vì không biết còn hạn mức, nên hiển thị hạn mức trước và chỉ tăng có kiểm soát cho nhóm utilization cao (32 từ) | Chưa tăng hạn mức: khách không rút vì không biết mình còn hạn mức (13 từ) |
+| Tăng hạn mức 50% theo tỉ lệ pilot chỉ bù được 7–14% mục tiêu +150 tỷ | Tăng hạn mức chỉ đạt 7–14% target |
+| Pilot tăng hạn mức cho khách trả đúng hạn 3 kỳ và utilization > 80%, bước nhỏ, Risk chấm điểm, giữ nhóm đối chứng 30% | Thử tăng hạn mức cho nhóm dùng trên 80% |
 
 **Prompt kiểm cuối:** *"Rà output theo mục 5 của 05-output-ui-kit.md. Liệt kê lỗi tìm thấy rồi sửa, không thêm nội dung mới."*
 

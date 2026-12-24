@@ -28,7 +28,7 @@ ROOT CAUSE  →  SOLUTION  →  IMPLEMENTATION & MEASUREMENT  →  MONITOR & ITE
 ## Output contract — bắt AI trình bày theo khuôn này
 AI mặc định ra báo cáo dài, các mục nặng như nhau, kết luận nằm cuối. Người đọc sẽ không đọc hết. 
 
-1. **Tiêu đề là câu kết luận**, không phải câu hỏi.
+1. **Tiêu đề là 1 câu kết luận**, tối đa 15 từ, không phải câu hỏi. Tiêu đề chart/bảng tối đa 8 từ.
 2. **Khối BLUF ngay dưới tiêu đề**, 3–4 dòng: Kết luận · Bằng chứng chính (có số) · Làm ngay.
 3. **Tối đa 2 chart.** Mỗi chart trả lời 1 câu, tiêu đề chart là kết luận của chính nó.
 4. **Giả thuyết phải xếp hạng**, mỗi cái 1 dòng: bằng chứng · kiểm bằng gì · khả năng. Gộp các giả thuyết yếu, không cho mỗi cái 1 card.

@@ -55,7 +55,8 @@ Tự kiểm và nêu ra nếu gặp:
    - Feature mới cần spec → `templates/prd-template.html`
 2. **Giữ nguyên toàn bộ HTML, CSS, JS. Chỉ thay object `DOC`.** Xuất 1 file HTML hoàn chỉnh dưới dạng artifact.
 3. Quy tắc trình bày:
-   - Tiêu đề là câu kết luận.
+   - Tiêu đề là 1 câu kết luận, **tối đa 15 từ**. Tiêu đề chart/bảng tối đa 8 từ. Tên option, tên bước tối đa 10 từ; chi tiết để ở cột khác.
+   - Viết như đang nói với stakeholder: mỗi câu 1 ý, không ngoặc lồng nhau, không cụm dịch máy ("đánh vào", "bù được", "nhả ra"). Thuật ngữ kỹ thuật (utilization, seasoning…) thì dùng từ thường, hoặc định nghĩa 1 lần.
    - BLUF: Kết luận · Bằng chứng (có số) · Làm ngay.
    - Tối đa 2 chart, tiêu đề chart là kết luận của chính nó.
    - **Tối đa 6 section. Mỗi ý chỉ nằm 1 chỗ.**
@@ -72,6 +73,7 @@ Liệt kê lỗi tìm thấy (tối đa 7) rồi sửa, **không thêm nội dun
 - Hơn 1 giả thuyết mức "Cao".
 - Một màu mang nhiều nghĩa; khối nào cũng có viền.
 - Quá 6 section.
+- Tiêu đề hoặc tên option vượt độ dài cho phép; câu nhiều mệnh đề; từ tự chế hoặc thuật ngữ chưa định nghĩa.
 
 ## Khi tôi hỏi stakeholder sẽ phản biện gì
 Đóng vai stakeholder có nền Data/Risk. Đưa 5 câu hỏi khó nhất, mỗi câu kèm 1 dòng hướng trả lời. Không trả lời hộ toàn bộ.
