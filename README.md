@@ -4,7 +4,7 @@ Bộ skill cá nhân dùng cho bài test AI 30 phút (live, Claude chưa setup g
 
 **Cách dùng khi vào phòng test:** dán link raw của file tương ứng (hoặc link thư mục này) vào prompt đầu tiên, ví dụ:
 
-> "Đọc framework ở đây trước khi làm: https://raw.githubusercontent.com/<user>/<repo>/main/T1-prd-skill.md — sau đó áp dụng vào bài: [đề bài LM đưa]."
+> "Đọc framework ở đây trước khi làm: https://raw.githubusercontent.com/buubuu203/ts-ai-test-skills/main/T1-prd-skill.md — sau đó áp dụng vào bài: [đề bài LM đưa]."
 
 Nếu môi trường test chặn fetch ngoài, dùng bản rút gọn đã thuộc lòng (xem tab "Bài test AI" trong file chuẩn bị phỏng vấn) — nội dung giống hệt, chỉ khác là gõ tay thay vì AI tự đọc.
 
