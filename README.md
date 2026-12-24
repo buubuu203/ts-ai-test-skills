@@ -27,6 +27,23 @@ Fetch bị chặn? Mỗi file có bản thuộc lòng rút gọn ở cuối.
 | `03-implementation-measurement.md` | Triển khai sao, đo thành công bằng gì? | Outcome > output; AC đo được; guardrail metric |
 | `04-monitor-iterate.md` | Sau launch thì sao, khi nào đổi hướng? | Empiricism: inspect → adapt; quyết định không bất biến |
 
+## Tích hợp bộ skill sẵn có của bạn (repo `product-domain`)
+Vòng lặp trên là bộ khung tư duy. Khi 1 bước cần output chuyên sâu, **rút skill sẵn có của bạn ra làm công cụ** — trỏ Claude vào raw link:
+`https://raw.githubusercontent.com/buubuu203/product-domain/main/skills/<tên-skill>/SKILL.md`
+
+| Bước cần gì | Skill rút ra |
+|---|---|
+| Nền tư duy PO (neo toàn bộ) | `pspo-product-owner-mindset` |
+| Solution là feature → viết PRD/spec | `write-spec` |
+| So sánh nhiều hướng / pitch 1 quyết định | `product-proposal-page` |
+| Chẻ giải pháp thành ticket giao được | `user-story-splitting-cake` |
+| Đề đụng thiết kế API/tích hợp | `api-design-principles` |
+| Cần thông báo/căn chỉnh stakeholder | `stakeholder-communication` |
+| Đề đụng domain lending/card/installment thật | `cake-core-card-domain`, `cake-installment-bucket-accounting`, `cake-bahn-payment-gateway` |
+
+Prompt mẫu dùng 2 repo cùng lúc:
+> "Đọc khung giải quyết ở https://raw.githubusercontent.com/buubuu203/ts-ai-test-skills/main/02-solution.md và chuẩn viết spec ở https://raw.githubusercontent.com/buubuu203/product-domain/main/skills/write-spec/SKILL.md — rồi áp vào bài: [đề]."
+
 ## 6 nguyên tắc neo mọi bước (đây là cái người chấm thực sự nhìn)
 1. **Vấn đề trước giải pháp.** Những phút đầu để đào "vì sao", không để "làm gì". Coi đề bài là triệu chứng, không phải vấn đề.
 2. **Sở hữu quyết định, không giao cho AI.** Bạn nói outcome + ràng buộc, bắt AI sinh options, rồi BẠN chọn + nêu trade-off. Hỏi AI "nên làm gì?" rồi nhận nguyên văn = mất điểm nặng nhất.

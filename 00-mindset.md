@@ -37,5 +37,8 @@ Bạn: luôn có bước Monitor (khi nào biết mình sai, khi nào đổi hư
 - **Empiricism:** transparency → inspection → adaptation. Backlog & quyết định được review lại liên tục khi có evidence mới, rõ nhất sau mỗi Sprint Review.
 - **Scope linh hoạt, Goal cố định** trong 1 Sprint; chất lượng không giảm.
 
+## Skill rút ra ở bước này
+`pspo-product-owner-mindset` (repo `product-domain`) — nền tư duy PO neo toàn bộ câu trả lời. Trong phòng test có thể trỏ Claude vào raw link của nó để giữ mọi output đúng chuẩn PO.
+
 ## Câu mở màn nên nói với người chấm (set tông ngay từ đầu)
 "Trước khi em nhờ AI sinh gì, em muốn làm rõ vấn đề và outcome mong muốn đã — vì em coi AI là người làm cùng để em phản biện, không phải chỗ để em hỏi nên làm gì."

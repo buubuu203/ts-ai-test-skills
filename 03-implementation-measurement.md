@@ -20,6 +20,11 @@ Metric phải là outcome quan sát được của user/business, không phải 
 - "Guardrail của em là [guardrail] — nếu cái này xấu đi thì dừng, dù metric chính có đẹp."
 - Rollout: nêu rõ phần nào ship trước vì đảo ngược dễ, phần khó-undo để sau khi có evidence.
 
+## Skill rút ra ở bước này (repo `product-domain`)
+- AC + success measure chuẩn → phần Outcome/AC trong `write-spec`.
+- Chẻ rollout thành các lát ship được, reversible trước → `user-story-splitting-cake`.
+- Cần thông báo pilot/launch cho stakeholder → `stakeholder-communication`.
+
 ## Lưu ý domain lending
 Guardrail kinh điển: ship để tăng conversion/approval → guardrail = NPL / chất lượng duyệt KHÔNG được xấu đi. Đây là chỗ thể hiện rõ nhất tư duy risk-adjusted mà người chấm (ex-Risk) muốn thấy.
 
