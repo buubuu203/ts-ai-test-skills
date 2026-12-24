@@ -54,3 +54,24 @@ Không làm hết. Thứ tự ưu tiên:
 6. Risks + Open decisions
 
 Bỏ: metadata grid, changelog, References dài, panel mở UI theo từng bước.
+
+## 5. Lỗi trình bày hay gặp: kiểm trước khi gửi
+
+Rút từ các output thật bị chê "xấu". Mỗi dòng là một lỗi đã xảy ra.
+
+| Lỗi | Hậu quả | Sửa |
+|---|---|---|
+| Cột số (`text-align:right; white-space:nowrap`) chứa cả câu hoặc nhiều metric | Bảng tràn ngang, cột chữ bị bóp còn 1 từ/dòng, cột cuối bị cắt | Mỗi ô số chỉ chứa 1 số. Ghi chú đưa sang cột riêng hoặc footnote |
+| Một dòng guardrail nhồi 3 metric | Dòng cao 300px, không đọc được | Mỗi guardrail metric là 1 dòng riêng |
+| Công thức tiếng Việt đặt trong `<code>` (font monospace) | Dấu tiếng Việt vỡ ("sô´ khoản") | Công thức viết chữ thường, chỉ dùng `<code>` cho tên field/event tiếng Anh |
+| Mọi khối đều là card có viền | Không còn thứ bậc, trang thành "tường hộp" | Chỉ BLUF, chart và bảng có khung. Đoạn giải thích để chữ trơn |
+| Một ý xuất hiện ở 3 chỗ (ví dụ: "vì sao chưa làm X" + "giữ/bỏ/sửa X" + dòng X trong bảng option) | Trang dài gấp đôi, người đọc thấy lặp | Mỗi ý nằm đúng 1 chỗ. Chỗ khác chỉ dẫn link |
+| 3 giả thuyết cùng mức "Cao" | Xếp hạng không còn ý nghĩa | Tối đa 1 "Cao". Còn lại phải chọn thứ tự |
+| Pill trong cột hẹp bị xuống dòng ("Trung / bình") | Trông lỗi | Pill có `white-space:nowrap`, cột đủ rộng |
+| Một màu đỏ dùng cho 3 nghĩa (số xấu, guardrail, "chờ") | Người đọc không biết đỏ nghĩa là gì | Mỗi màu 1 nghĩa. Đỏ chỉ cho cảnh báo |
+| Văn ngôi thứ nhất ("em chọn", "em chưa dám") trong tài liệu | Giống bài nói, không giống deliverable | Tài liệu viết trung tính ("Đề xuất: A + B"). Ngôi thứ nhất để dành cho lúc trình bày miệng |
+
+**Ngân sách độ dài:** tối đa 6 section, khoảng 3.500px ở desktop. Vượt thì gộp hoặc đưa vào phần thu gọn.
+
+**Prompt kiểm cuối:** *"Rà output theo mục 5 của 05-output-ui-kit.md. Liệt kê lỗi tìm thấy rồi sửa, không thêm nội dung mới."*
+
