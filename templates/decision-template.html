@@ -13,6 +13,7 @@
   5. Tối đa 6 section. Mỗi ý chỉ nằm 1 chỗ.
   Component cho PRD:      text, value, outcomes, sequence, compare, scope, states, process, rules, ac, risks, decisions
   Component cho chẩn đoán: kpis, bars, hypotheses, options, steps, monitor, callout, list, table, details
+  Component hình minh hoạ: mockup (màn hình trước/sau), flow, funnel, timeline
   Template tự cảnh báo: thiếu guardrail, hơn 1 giả thuyết mức "Cao", component không tồn tại.
 -->
 <style>
@@ -141,7 +142,65 @@ ol.steps .if{display:block;font-size:14px;color:var(--muted);margin-top:3px}
 .callout{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;padding:10px 14px;margin:10px 0;font-size:14.5px}
 .callout.guard{border-left-color:var(--warn);background:var(--warn-soft)}
 .decide{font-size:15px;margin:10px 0}
+/* mockup trước/sau */
+.mock{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;margin:10px 0}
+.mcol h5{margin:0 0 8px;font-size:13px;color:var(--muted);text-align:center;font-weight:650}
+.phone{max-width:290px;margin:0 auto;border:1.5px solid var(--line);border-radius:30px;padding:12px 11px 16px;background:var(--panel)}
+.notch{width:56px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 10px}
+.screen{background:var(--bg);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:9px;min-height:300px;font-size:12.5px;line-height:1.45}
+.el{border-radius:10px;padding:8px 10px;border:1px solid var(--line);position:relative}
+.el.hd{border:0;padding:2px 2px 4px;font-weight:650;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.el.hd span+span{color:var(--muted);font-weight:500;font-size:12px}
+.el.amt small{display:block;color:var(--muted);font-size:11.5px}.el.amt b{font-size:19px;font-variant-numeric:tabular-nums}
+.el.row{display:flex;justify-content:space-between;gap:8px}.el.row span+span{font-weight:650}
+.el.banner{background:var(--accent-soft);border-color:transparent;color:var(--accent);font-weight:600}
+.el.btn{background:var(--ink);color:var(--bg);text-align:center;font-weight:650;border-color:transparent}
+.el.btn2{text-align:center;font-weight:600;color:var(--accent)}
+.el.input{display:flex;gap:6px;justify-content:center;border:0;padding:4px 0}
+.el.input i{width:28px;height:34px;border:1.5px solid var(--line);border-radius:7px}
+.el.muted{border:0;padding:0 2px;color:var(--muted);font-size:12px;text-align:center}
+.el.ghost{border-style:dashed;color:var(--faint);text-align:center}
+.el.on{outline:2px solid var(--a2);outline-offset:2px}
+.el.off{opacity:.45;text-decoration:line-through}
+.tagn{position:absolute;top:-10px;right:-8px;width:20px;height:20px;display:grid;place-items:center;background:var(--a2);color:#fff;font-size:11px;font-weight:700;border-radius:50%;text-decoration:none}
+ol.mnotes{margin:12px 0 0;padding:0;list-style:none;counter-reset:m;font-size:14px}
+ol.mnotes li{counter-increment:m;position:relative;padding:2px 0 6px 30px}
+ol.mnotes li::before{content:counter(m);position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:var(--a2);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+/* flow */
+.flow{display:flex;align-items:flex-start;overflow-x:auto;padding:6px 2px 8px;margin:8px 0}
+.fn{flex:1 0 140px;display:flex;flex-direction:column;gap:8px;min-width:140px}
+.fbox{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13.5px;background:var(--bg)}
+.fbox b{display:block;font-size:13.5px}.fbox small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.fbox.new{border-color:var(--a2);box-shadow:inset 3px 0 0 var(--a2)}
+.fbox.end{background:var(--ink);color:var(--bg);border-color:transparent}.fbox.end small{color:var(--bg);opacity:.75}
+.fbox.dec{border-style:dashed}
+.farr{flex:0 0 28px;align-self:flex-start;margin-top:14px;text-align:center;color:var(--faint);font-size:16px}
+.falt{border:1.5px dashed var(--bad);background:var(--bad-soft);border-radius:8px;padding:5px 8px;font-size:12.5px}
+.falt b{color:var(--bad)}
+/* funnel */
+.frow{display:grid;grid-template-columns:minmax(120px,30%) 1fr 70px 76px;gap:10px;align-items:center;margin:7px 0;font-size:13.5px}
+.frow.h{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:2px}
+.ftrack{height:22px;background:var(--panel);border-radius:4px}
+.ffill{height:100%;border-radius:0 4px 4px 0;background:var(--a1)}
+.ffill.bad{background:var(--bad)}
+.fv{text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
+.fc{text-align:right;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.fc.bad{color:var(--bad);font-weight:650}
+/* timeline */
+.tl{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;overflow-x:auto}
+.tlin{min-width:560px}
+.tlr{display:grid;grid-template-columns:220px 1fr;align-items:center;gap:12px;margin:7px 0;font-size:13.5px}
+.tlt{position:relative;height:24px;background:var(--panel);border-radius:4px}
+.tlr.h .tlt{background:none;height:16px}
+.tlr.h span.wk{position:absolute;font-size:11.5px;color:var(--muted);transform:translateX(-50%);white-space:nowrap}
+.tlb{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--a1);color:#fff;font-size:11.5px;font-weight:600;padding:0 7px;display:flex;align-items:center;white-space:nowrap;overflow:hidden}
+.tlb.new{background:var(--a2)}.tlb.risk{background:var(--warn)}.tlb.prep{background:var(--faint)}
+.tlm{position:absolute;top:2px;width:20px;height:20px;transform:translateX(-50%);display:grid;place-items:center;color:var(--ink);font-size:15px}
+:root[data-theme=dark] .tlb{color:#0d1b2e}
 @media (max-width:900px){
+ .flow{flex-direction:column;align-items:stretch}.fn{flex:0 0 auto;min-width:0}.farr{flex:0 0 auto;align-self:center;margin:2px 0;transform:rotate(90deg)}
+ .frow{grid-template-columns:minmax(90px,34%) 1fr 56px 60px;gap:6px}
+ .screen{min-height:0}.phone{max-width:300px}
  .layout{grid-template-columns:1fr;gap:0}
  nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 0;border-bottom:1px solid var(--line)}
  nav.toc .h,nav.toc button{display:none}
@@ -181,6 +240,9 @@ const DOC = {
       { type: "bars", title: "Chỉ nhóm đơn ≥ 1 triệu giảm, đúng nhóm bị thêm OTP", sub: "Checkout conversion, 2 tuần trước và 2 tuần sau khi thêm OTP", unit: "%", max: 100, rows: [
         ["Đơn < 1 triệu · trước", 67], ["Đơn < 1 triệu · sau", 66], ["Đơn ≥ 1 triệu · trước", 70], ["Đơn ≥ 1 triệu · sau", 46, "bad"] ],
         read: "Nhóm < 1 triệu là baseline: không có OTP và gần như không đổi, nên loại được mùa vụ và traffic mix." },
+      { type: "funnel", title: "Khách bỏ nhiều nhất ở bước nhập OTP", sub: "Funnel nhóm đơn ≥ 1 triệu, tuần W-1", rows: [
+        ["Vào checkout", 7000], ["Chọn thanh toán", 6300], ["Thấy màn OTP", 6100], ["Nhập OTP đúng", 3400], ["Hoàn tất", 3220] ],
+        read: "Chỉ 56% khách thấy màn OTP nhập được mã. Các bước còn lại giữ trên 90%." },
       { type: "hypotheses", title: "Giả thuyết, xếp theo khả năng", rows: [
         { id: "H1", text: "**SMS OTP đến chậm** ở nhà mạng X, khách bỏ giữa chừng", evidence: "31% SMS ở nhà mạng X đến sau 60 giây, nhà mạng khác 4%. Nhà mạng X chiếm 40% khách.", test: "Conversion nhóm ≥ 1 triệu theo nhà mạng", level: "Cao" },
         { id: "H2", text: "**Bản thân bước OTP** tạo friction, kể cả khi SMS đến nhanh", evidence: "Chưa tách được khỏi H1", test: "Conversion nhóm ≥ 1 triệu ở nhà mạng khác, trước và sau", level: "Trung bình" },
@@ -191,10 +253,28 @@ const DOC = {
         { id: "A", name: "Kênh dự phòng: SMS chưa đến sau 30 giây thì gửi OTP qua push trong app", goal: "Đánh vào H1", tradeoff: "Thêm chi phí và 1 luồng cần Tech xây", reversible: "Dễ (feature flag)", decision: "Làm Phase 1", pick: true },
         { id: "B", name: "OTP theo rủi ro: chỉ đơn bị rule fraud chấm rủi ro cao mới cần OTP", goal: "Đánh vào H2, giảm số khách phải qua OTP", tradeoff: "Cần Risk chốt rule; rule lỏng thì fraud tăng", reversible: "Dễ (đổi ngưỡng)", decision: "Làm Phase 1", pick: true },
         { id: "C", name: "Bỏ OTP (đề xuất của Growth)", goal: "Conversion hồi nhanh nhất", tradeoff: "Chargeback nhóm ≥ 1 triệu từng là 0,8% trước khi có OTP, nay 0,2%", reversible: "Dễ về kỹ thuật, nhưng mất tiền thật nếu fraud quay lại", decision: "Không làm" } ],
-        decision: "**Đề xuất: A + B.** Giữ lý do OTP được thêm vào (chống fraud), sửa phần làm mất khách. Trade-off chấp nhận: conversion hồi chậm hơn option C khoảng 2–3 tuần." }
+        decision: "**Đề xuất: A + B.** Giữ lý do OTP được thêm vào (chống fraud), sửa phần làm mất khách. Trade-off chấp nhận: conversion hồi chậm hơn option C khoảng 2–3 tuần." },
+      { type: "mockup", title: "Màn OTP trước và sau option A", screens: [
+        { label: "Hiện tại", els: [
+          { k: "hd", t: "Xác thực thanh toán", v: "1.250.000đ" },
+          { k: "muted", t: "Mã OTP đã gửi tới số ***4821" },
+          { k: "input", v: 6 },
+          { k: "muted", t: "Gửi lại mã sau 60 giây" },
+          { k: "btn", t: "Xác nhận" } ] },
+        { label: "Sau option A", els: [
+          { k: "hd", t: "Xác thực thanh toán", v: "1.250.000đ" },
+          { k: "muted", t: "Mã OTP đã gửi tới số ***4821" },
+          { k: "input", v: 6 },
+          { k: "banner", t: "Chưa nhận được SMS? Mã đã được gửi vào thông báo của app", n: "Sau 30 giây chưa nhập mã: tự gửi OTP qua push, không cần khách bấm gì" },
+          { k: "btn2", t: "Nhận mã qua cuộc gọi", n: "Kênh thứ ba khi cả SMS và push đều lỗi (chờ Tech Lead chốt, OD-2)" },
+          { k: "btn", t: "Xác nhận" } ] } ] }
     ]},
     { id: "measure", title: "3. Đo lường & rollout", blocks: [
-      { type: "text", html: "Rollout: tuần 1 bật A cho 50% khách nhà mạng X (A/B) · tuần 2 bật B sau khi Risk chốt rule · tuần 4 đánh giá." },
+      { type: "timeline", title: "Rollout 5 tuần", weeks: 5, unit: "Tuần ", rows: [
+        ["Tách conversion theo nhà mạng", 1, 1, "prep", "Data"],
+        ["A: OTP qua push (A/B 50%, nhà mạng X)", 1, 4, "", "A/B"],
+        ["B: OTP theo rủi ro", 2, 4, "new", "Sau khi Risk chốt rule"],
+        ["Review: bật 100% hoặc dừng", 5] ] },
       { type: "outcomes", rows: [
         { id: "G1", outcome: "Khách đơn lớn hoàn tất checkout", metric: "Checkout conversion nhóm ≥ 1 triệu (lagging)", baseline: "46%", target: "≥ 62%", owner: "PO" },
         { id: "G2", outcome: "Khách nhận được OTP kịp", metric: "% OTP nhập thành công trong 60 giây (leading)", baseline: "TBD, Data chốt 08/01", target: "≥ 90%", owner: "PO" },
@@ -274,6 +354,22 @@ const R={
  callout:b=>`<div class="callout ${b.tone||""}">${b.title?`<b>${md(b.title)}:</b> `:""}${md(b.text)}</div>`,
  list:b=>h3(b.title)+`<ul class="plain">${b.items.map(x=>`<li>${md(x)}</li>`).join("")}</ul>`,
  table:b=>h3(b.title)+table(b.head.map((h,i)=>(b.num||[]).includes(i)?`<span class="n">${esc(h)}</span>`:esc(h)),b.rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${(b.num||[]).includes(i)?"n":""}">${md(c)}</td>`).join("")}</tr>`))+(b.note?`<p class="onerr">${md(b.note)}</p>`:""),
+ mockup:b=>{let k=0;const notes=[];
+  const el=e=>{const on=e.n!=null;if(on){k++;notes.push(e.n)}
+   const tag=on?`<span class="tagn">${k}</span>`:"";
+   const inner=e.k==="amt"?`<small>${md(e.t)}</small><b>${md(e.v||"")}</b>`:(e.k==="hd"||e.k==="row")?`<span>${md(e.t)}</span><span>${md(e.v||"")}</span>`:e.k==="input"?"<i></i>".repeat(e.v||6):md(e.t);
+   return `<div class="el ${esc(e.k)} ${on?"on":""} ${e.off?"off":""}">${tag}${inner}</div>`};
+  const cols=b.screens.map(s=>`<div class="mcol"><h5>${md(s.label)}</h5><div class="phone"><div class="notch"></div><div class="screen">${s.els.map(el).join("")}</div></div></div>`).join("");
+  return h3(b.title)+`<div class="mock">${cols}</div>`+(notes.length?`<ol class="mnotes">${notes.map(n=>`<li>${md(n)}</li>`).join("")}</ol>`:"")},
+ flow:b=>h3(b.title)+`<div class="flow">${b.nodes.map((n,i)=>(i?`<div class="farr">→</div>`:"")+`<div class="fn"><div class="fbox ${esc(n.tone||"")}"><b>${md(n.t)}</b>${n.s?`<small>${md(n.s)}</small>`:""}</div>${n.alt?`<div class="falt"><b>Nếu</b> ${md(n.alt)}</div>`:""}</div>`).join("")}</div>`,
+ funnel:b=>{const v=b.rows.map(r=>r[1]),top=v[0],conv=v.map((x,i)=>i?x/v[i-1]:1),worst=conv.indexOf(Math.min(...conv.slice(1)));
+  const f=x=>Number(x).toLocaleString("vi-VN"),p=x=>(x*100).toFixed(0)+"%";
+  return `<div class="chart"><h4>${md(b.title)}</h4>${b.sub?`<p class="sub">${md(b.sub)}</p>`:""}<div class="frow h"><span>Bước</span><span></span><span class="fv" style="font-weight:600">Số lượng</span><span class="fc">Qua bước</span></div>${b.rows.map((r,i)=>`<div class="frow"><span>${md(r[0])}</span><div class="ftrack"><div class="ffill ${i===worst?"bad":""}" style="width:${Math.max(1,r[1]/top*100)}%"></div></div><span class="fv">${f(r[1])}</span><span class="fc ${i===worst?"bad":""}">${i?p(conv[i]):"—"}</span></div>`).join("")}
+  ${b.read?`<p class="read">${md(b.read)}</p>`:""}</div>`},
+ timeline:b=>{const W=b.weeks,x=w=>((w-1)/W*100);
+  const head=`<div class="tlr h"><span></span><div class="tlt">${Array.from({length:W},(_,i)=>`<span class="wk" style="left:${x(i+1)+50/W}%">${esc((b.unit||"T")+(i+1))}</span>`).join("")}</div></div>`;
+  const rows=b.rows.map(r=>`<div class="tlr"><span>${md(r[0])}</span><div class="tlt">${r[2]==null?`<span class="tlm" style="left:${x(r[1])+50/W}%" title="${esc(r[0])}">◆</span>`:`<div class="tlb ${esc(r[3]||"")}" style="left:${x(r[1])}%;width:${(r[2]-r[1]+1)/W*100}%">${md(r[4]||"")}</div>`}</div></div>`).join("");
+  return h3(b.title)+`<div class="tl"><div class="tlin">${head}${rows}</div></div>`+(b.note?`<p class="onerr">${md(b.note)}</p>`:"")},
  details:b=>`<details class="box"><summary>${md(b.summary)}</summary>${(b.blocks||[]).map(x=>R[x.type]?R[x.type](x):"").join("")}</details>`
 };
 

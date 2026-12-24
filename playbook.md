@@ -58,7 +58,8 @@ Tự kiểm và nêu ra nếu gặp:
    - Tiêu đề là 1 câu kết luận, **tối đa 15 từ**. Tiêu đề chart/bảng tối đa 8 từ. Tên option, tên bước tối đa 10 từ; chi tiết để ở cột khác.
    - Viết như đang nói với stakeholder: mỗi câu 1 ý, không ngoặc lồng nhau, không cụm dịch máy ("đánh vào", "bù được", "nhả ra"). Thuật ngữ kỹ thuật (utilization, seasoning…) thì dùng từ thường, hoặc định nghĩa 1 lần.
    - BLUF: Kết luận · Bằng chứng (có số) · Làm ngay.
-   - Tối đa 2 chart, tiêu đề chart là kết luận của chính nó.
+   - Tối đa 2 chart, tiêu đề chart là kết luận của chính nó. Vấn đề nằm trên chuỗi bước thì dùng `funnel`.
+   - **Phải có hình minh hoạ, không chỉ bảng:** giải pháp có đổi màn hình → `mockup` trước/sau, đánh số phần thay đổi; rollout → `timeline`; thí nghiệm hoặc quy trình nhiều bước → `flow`. Tối đa 4 hình mỗi trang.
    - **Tối đa 6 section. Mỗi ý chỉ nằm 1 chỗ.**
    - Số liệu gốc và giả định để trong `details` ở cuối.
    - Viết trung tính, không dùng ngôi "em/tôi".

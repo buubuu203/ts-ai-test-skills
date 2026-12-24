@@ -30,7 +30,7 @@ AI mặc định ra báo cáo dài, các mục nặng như nhau, kết luận n�
 
 1. **Tiêu đề là 1 câu kết luận**, tối đa 15 từ, không phải câu hỏi. Tiêu đề chart/bảng tối đa 8 từ.
 2. **Khối BLUF ngay dưới tiêu đề**, 3–4 dòng: Kết luận · Bằng chứng chính (có số) · Làm ngay.
-3. **Tối đa 2 chart.** Mỗi chart trả lời 1 câu, tiêu đề chart là kết luận của chính nó.
+3. **Tối đa 2 chart, và có hình minh hoạ.** Mỗi chart trả lời 1 câu, tiêu đề chart là kết luận của chính nó. Giải pháp đổi UI thì có mockup trước/sau; rollout vẽ bằng timeline; thí nghiệm vẽ bằng flow.
 4. **Giả thuyết phải xếp hạng**, mỗi cái 1 dòng: bằng chứng · kiểm bằng gì · khả năng. Gộp các giả thuyết yếu, không cho mỗi cái 1 card.
 5. **Bước tiếp theo** sắp từ rẻ đến đắt, mỗi bước có luật rẽ nhánh: "nếu A → …, nếu B → …".
 6. **1 dòng guardrail.** Ví dụ ở lending: không đánh đổi NPL.

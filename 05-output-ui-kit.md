@@ -32,6 +32,12 @@ Rút từ một PRD mẫu đạt chuẩn. Chỉ giữ pattern trình bày, đã 
 | Open decisions | Bảng `ID · Câu hỏi · Owner · Hạn chốt · Ảnh hưởng nếu trễ`. Số lượng hiện trên header và trong BLUF | PRD mẫu để "Tech xác nhận", "Chưa chốt", "TBU" rải rác khắp tài liệu. Gom hết về 1 chỗ |
 | Chi tiết dài | `<details>` có nhãn "Xem chi tiết (N trường hợp)" | Nhãn luôn ghi số lượng để người đọc biết bên trong có gì |
 | Nguồn | Footnote `[n]` dẫn về mục References có đánh số | Mọi con số và rule đều truy được nguồn |
+| Giải pháp đổi màn hình | `mockup`: 2 màn hình điện thoại trước/sau. Phần thay đổi có viền cam và số thứ tự, chú thích đánh số bên dưới | Chỉ vẽ phần liên quan, 4–6 phần tử mỗi màn. Dữ liệu mẫu phải khớp số trong bài |
+| Funnel / conversion | `funnel`: thanh theo số lượng mỗi bước, cột "Qua bước" tự tính, bước tệ nhất tự tô đỏ | Dùng thay `bars` khi vấn đề nằm trên một chuỗi bước |
+| Thí nghiệm hoặc quy trình nhiều bước | `flow`: các ô nối bằng mũi tên, ô mới viền cam, ô kết thúc nền đậm, nhánh "Nếu…" khung đỏ nét đứt dưới ô | Tối đa 6 ô. Mỗi ô: tên ngắn + 1 dòng mô tả |
+| Rollout theo thời gian | `timeline`: mỗi việc 1 thanh theo tuần, mốc review là hình thoi | Dùng thay đoạn chữ "tuần 1… tuần 2…" |
+
+**Ngân sách hình:** tối đa 4 hình mỗi trang, trong đó tối đa 2 chart số liệu (`bars`, `funnel`). Thứ tự ưu tiên: giải pháp có đổi UI thì bắt buộc có `mockup`; có rollout thì dùng `timeline`; có thí nghiệm nhiều bước thì dùng `flow`.
 
 ## 3. Màu, chữ, responsive
 
@@ -81,7 +87,7 @@ Mỗi dòng là một lỗi đã gặp ở output thật.
 | Một câu chứa 3–4 mệnh đề nối bằng dấu phẩy, ngoặc, chấm phẩy | Phải đọc lại 2 lần | Mỗi câu 1 ý. Tách câu thay vì thêm ngoặc |
 
 **Ngân sách độ dài:**
-- Trang: tối đa 6 section, khoảng 3.500px ở desktop. Vượt thì gộp hoặc đưa vào phần thu gọn.
+- Trang: tối đa 6 section, khoảng 4.500px ở desktop. Vượt thì gộp hoặc đưa vào phần thu gọn.
 - Tiêu đề trang: tối đa 15 từ. Subtitle: 1 câu.
 - Tiêu đề chart, bảng, callout: tối đa 8 từ.
 - Tên option, tên bước, tên giả thuyết: tối đa 10 từ.
