@@ -54,7 +54,8 @@ AI mặc định ra báo cáo dài, các mục nặng như nhau, kết luận n�
 5. **Bước tiếp theo** sắp từ rẻ đến đắt, mỗi bước có luật rẽ nhánh: "nếu A → …, nếu B → …".
 6. **1 dòng guardrail.** Ví dụ ở lending: không đánh đổi NPL.
 7. **Số liệu gốc và giả định** để trong phần thu gọn ở cuối.
-8. **Tự kiểm suy luận:** có kết luận nào dựa vào so sánh mà thiếu baseline không? Ví dụ: "nhóm A vẫn 88% nên loại ma sát" là sai nếu không biết nhóm A trước đây là bao nhiêu.
+8. **Wording chuẩn product:** viết tiếng Việt kèm thuật ngữ PM bằng English (acceptance rate, approval rate, drop-off, root cause, guardrail, next step). Không dùng ẩn dụ hay từ dịch máy ("lực", "cú hích"), không dùng từ lóng ("rớt", "lỡ"). Định nghĩa metric một lần rồi dùng nhất quán.
+9. **Tự kiểm suy luận:** có kết luận nào dựa vào so sánh mà thiếu baseline không? Ví dụ: "nhóm A vẫn 88% nên loại ma sát" là sai nếu không biết nhóm A trước đây là bao nhiêu.
 
 Ví dụ đạt chuẩn: `examples/chan-doan-giai-ngan.html`.
 
